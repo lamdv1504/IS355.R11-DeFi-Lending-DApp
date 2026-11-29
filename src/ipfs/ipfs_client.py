@@ -570,14 +570,21 @@ class IPFSClient:
             return ["local_store"]
         if mode == "pinata":
             order = ["pinata_gateway", "kubo_gateway", "kubo_rpc"]
-        elif mode == "kubo":
+            if self.config.enable_local_fallback:
+                order.append("local_store")
+            return order
+        if mode == "kubo":
             order = ["kubo_gateway", "kubo_rpc"]
-        else:  # "local_fallback"
-            order = ["kubo_gateway", "kubo_rpc"]
-            if self.config.has_pinata_credentials or self.config.pinata_gateway_url:
-                order.append("pinata_gateway")
+            if self.config.enable_local_fallback:
+                order.append("local_store")
+            return order
+        # "local_fallback": prefer local Kubo and local pinned store before remote gateways
+        # so offline or intermittent exam-room networks never stall on public HTTP timeouts.
+        order = ["kubo_gateway", "kubo_rpc"]
         if self.config.enable_local_fallback:
             order.append("local_store")
+        if self.config.has_pinata_credentials or self.config.pinata_gateway_url:
+            order.append("pinata_gateway")
         return order
 
     def retrieve_bytes(

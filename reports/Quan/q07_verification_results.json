@@ -1,0 +1,280 @@
+{
+  "task": "Q07",
+  "executed_at_utc": "2026-11-29T07:58:13Z",
+  "rehearsal_3_rounds": {
+    "rounds_executed": 3,
+    "all_rounds_passed": true,
+    "total_positive_transactions": 78,
+    "total_unexpected_transaction_errors": 0,
+    "meets_rubric_max_1_error": true,
+    "max_reset_deploy_seconds": 0.528,
+    "avg_reset_deploy_seconds": 0.467,
+    "rounds": [
+      {
+        "round": 1,
+        "status": "PASS",
+        "clean_reset_deploy_seconds": 0.528,
+        "within_30s_reset_sla": true,
+        "full_demo_duration_seconds": 2.146,
+        "positive_transactions_succeeded": 26,
+        "unexpected_transaction_errors": 0,
+        "negative_checks_passed": 7,
+        "agreement_pdf_cid": "bafkreia2tvrb3ziwkjan6fmm6kw7ktnv3krvfr65o4kx3edi4qrnggl6u4",
+        "agreement_pdf_sha256": "51aa0c197bb9cedc497b3ecf9062bda4d19592cc4d7b9fba7c26a4fc92bbab43",
+        "repaid_total_myusdt": "508.219183",
+        "lender_final_balance_myusdt": "1008.219183",
+        "nft_transfer_new_owner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "liquidation_hf_before_tx": "0.9600",
+        "liquidation_collateral_owner_after": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+      },
+      {
+        "round": 2,
+        "status": "PASS",
+        "clean_reset_deploy_seconds": 0.401,
+        "within_30s_reset_sla": true,
+        "full_demo_duration_seconds": 2.042,
+        "positive_transactions_succeeded": 26,
+        "unexpected_transaction_errors": 0,
+        "negative_checks_passed": 7,
+        "agreement_pdf_cid": "bafkreigqdf2vxlj3l5ltir7ioypdwub2yivjfu4ihoh5yj5tfy2qh3ohbi",
+        "agreement_pdf_sha256": "9ad5efe19d40b077635b167cc8bce330df4d3de28ab04ea415e9a29b0ecfc3da",
+        "repaid_total_myusdt": "508.219181",
+        "lender_final_balance_myusdt": "1008.219181",
+        "nft_transfer_new_owner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "liquidation_hf_before_tx": "0.9600",
+        "liquidation_collateral_owner_after": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+      },
+      {
+        "round": 3,
+        "status": "PASS",
+        "clean_reset_deploy_seconds": 0.472,
+        "within_30s_reset_sla": true,
+        "full_demo_duration_seconds": 2.194,
+        "positive_transactions_succeeded": 26,
+        "unexpected_transaction_errors": 0,
+        "negative_checks_passed": 7,
+        "agreement_pdf_cid": "bafkreihyzgrq6jgckdrpwqa2clf6vkf5rkjltxtj4bsbsyppovy7ckvcce",
+        "agreement_pdf_sha256": "130a84924177ee42ffddb7972953fe4677537b7f0aea11a5463c109dd9576309",
+        "repaid_total_myusdt": "508.219181",
+        "lender_final_balance_myusdt": "1008.219181",
+        "nft_transfer_new_owner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "liquidation_hf_before_tx": "0.9600",
+        "liquidation_collateral_owner_after": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+      }
+    ]
+  },
+  "ipfs_offline_fallback": {
+    "kubo_binary_found": true,
+    "kubo_mode": "managed_kubo_daemon_offline",
+    "kubo_version": "0.43.2",
+    "kubo_api_url": "http://127.0.0.1:5001",
+    "kubo_gateway_url": "http://127.0.0.1:8088/ipfs",
+    "documents": {
+      "loan_agreement_pdf": {
+        "cid": "bafkreiferesxgvcbf5xdkmq22vp3yctid7qnmv45egush4cb7a6slpzhzy",
+        "provider_used_on_pinata_outage": "kubo",
+        "gateway_retrieve_provider": "kubo_gateway",
+        "gateway_url": "http://127.0.0.1:8088/ipfs/bafkreiferesxgvcbf5xdkmq22vp3yctid7qnmv45egush4cb7a6slpzhzy",
+        "direct_gateway_http_status": 200,
+        "uploaded_sha256": "a489257354412f6e35321ad55fbc0a681fe0d6579d21a923f041f83d25bf27ce",
+        "plaintext_sha256": "ab8b3a7a0f93aba61fd4f17430bf7c1696c21e1d3906e9d0440172f34950e538",
+        "encrypted": true,
+        "integrity_verified": true,
+        "rbac_authorized_ok": true,
+        "rbac_unauthorized_blocked": true
+      },
+      "credit_report_json": {
+        "cid": "bafkreigiilehmqlgsk47b7ow2xsydhrw5xigogbyz3poko4egrgjdhfnji",
+        "provider_used_on_pinata_outage": "kubo",
+        "gateway_retrieve_provider": "kubo_gateway",
+        "gateway_url": "http://127.0.0.1:8088/ipfs/bafkreigiilehmqlgsk47b7ow2xsydhrw5xigogbyz3poko4egrgjdhfnji",
+        "direct_gateway_http_status": 200,
+        "uploaded_sha256": "c842c876416692b9f0fdd6d5e5819e36edd0671838cedee53b84344c919cad4a",
+        "plaintext_sha256": "e2c629cd0ea9a2fc62962cd0476bfe78d82948424fed809393255af25f5e2068",
+        "encrypted": true,
+        "integrity_verified": true,
+        "rbac_authorized_ok": true,
+        "rbac_unauthorized_blocked": true
+      },
+      "audit_logs_json": {
+        "cid": "bafkreibqkxfw2isbgmygsvgbekbyekpsutm73u3l5xa3w4lyuvysdhxlfu",
+        "provider_used_on_pinata_outage": "kubo",
+        "gateway_retrieve_provider": "kubo_gateway",
+        "gateway_url": "http://127.0.0.1:8088/ipfs/bafkreibqkxfw2isbgmygsvgbekbyekpsutm73u3l5xa3w4lyuvysdhxlfu",
+        "direct_gateway_http_status": 200,
+        "uploaded_sha256": "3055cb6d224133306954c122838229f2a4d9fdd36bedc1bb7178a571219eeb2d",
+        "plaintext_sha256": "3055cb6d224133306954c122838229f2a4d9fdd36bedc1bb7178a571219eeb2d",
+        "encrypted": false,
+        "integrity_verified": true,
+        "rbac_authorized_ok": true,
+        "rbac_unauthorized_blocked": true
+      }
+    },
+    "tier1_pinata_outage_to_kubo_fallback_passed": true,
+    "offline_kubo_gateway_pinned_retrieve_passed": true,
+    "direct_http_gateway_get_passed": true,
+    "offline_kubo_unpinned_cid_rejected_honestly": true,
+    "ciphertext_confidentiality_on_gateway_passed": true,
+    "tier2_kubo_down_to_local_store_fallback_passed": true,
+    "tier2_unpinned_cid_rejected_honestly": true
+  },
+  "sepolia_readonly_verification": {
+    "environment": "SEPOLIA_TESTNET_EVIDENCE",
+    "available": true,
+    "chain_id": 11155111,
+    "explorer_url": "https://sepolia.etherscan.io",
+    "deployed_at": "2026-11-27T16:46:48+00:00",
+    "deployer": "0x3bEda0f07bf14749B907707b6D48135f2B1a73E7",
+    "all_7_contracts_deployed": true,
+    "contracts": {
+      "MyUSDT": {
+        "address": "0xAaB07940F52BB7C105D17681f896E648b8A39881",
+        "tx_hash": "0x9f44c3e3b087ce4c77305efdfcdc7f786ab1f6d0d97f335cb5f1f5cd82f0ec8e",
+        "block_number": 12224514,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x9f44c3e3b087ce4c77305efdfcdc7f786ab1f6d0d97f335cb5f1f5cd82f0ec8e",
+        "status": "DEPLOYED"
+      },
+      "CollateralNFT": {
+        "address": "0x19D6c92fd592f5B077189D4300a8737532506500",
+        "tx_hash": "0xa1343649a5ecfca3647a3a6cc9f291d1de0ee67c1b382e7c9ea4da8e3654fc3c",
+        "block_number": 12224515,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xa1343649a5ecfca3647a3a6cc9f291d1de0ee67c1b382e7c9ea4da8e3654fc3c",
+        "status": "DEPLOYED"
+      },
+      "CollateralReceiptNFT": {
+        "address": "0x37daF2FA967b3A72024Ad7ED0BBCe889ab63f858",
+        "tx_hash": "0xf3621c54c7fff81621fe1a01a767caca0734fe8134375e570add4039ed921940",
+        "block_number": 12224516,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xf3621c54c7fff81621fe1a01a767caca0734fe8134375e570add4039ed921940",
+        "status": "BOUND_TO_POOL"
+      },
+      "DebtToken": {
+        "address": "0x5893DE5fe88057dBdE28672C9d85Dcf2FdAaBc92",
+        "tx_hash": "0x711a426c32af6ac9dbc02dd7787766d882e1510ee2ddc10bd57c8241f9e64768",
+        "block_number": 12224517,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x711a426c32af6ac9dbc02dd7787766d882e1510ee2ddc10bd57c8241f9e64768",
+        "status": "BOUND_TO_POOL"
+      },
+      "LendingPositionNFT": {
+        "address": "0x288bD02c150b2eEC0FCB82331791AB2dcC37C79F",
+        "tx_hash": "0xa7247f8f3dea94dc3f5e3b66f5bbd893b81fd4f409d287af627bc0b6a83d87a4",
+        "block_number": 12224518,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xa7247f8f3dea94dc3f5e3b66f5bbd893b81fd4f409d287af627bc0b6a83d87a4",
+        "status": "BOUND_TO_POOL"
+      },
+      "LendingPool": {
+        "address": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+        "tx_hash": "0x59dcb57103917c5357ccb7910dd8e0f34f5d4ab6e0232ecad00128306987dd19",
+        "block_number": 12224519,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x59dcb57103917c5357ccb7910dd8e0f34f5d4ab6e0232ecad00128306987dd19",
+        "status": "DEPLOYED_AND_BOUND"
+      },
+      "PriceOracle": {
+        "address": "0x85cdeb0BA90C69006D61f13F131BC03f16Da484a",
+        "tx_hash": "0x8a4fb3fc4f38d8e178a6a727f73af188391410cd9b93d5dc106aa2acd28dfb4f",
+        "block_number": 12224540,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x8a4fb3fc4f38d8e178a6a727f73af188391410cd9b93d5dc106aa2acd28dfb4f",
+        "status": "DEPLOYED_AND_BOUND"
+      }
+    },
+    "core_smoke_transactions": {
+      "depositLender": {
+        "tx_hash": "0xca79806161e128a215c9a323e9d8f647cfa2b863e12c7010d156493ddbee6474",
+        "block_number": 12224588,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xca79806161e128a215c9a323e9d8f647cfa2b863e12c7010d156493ddbee6474",
+        "status": 1
+      },
+      "depositCollateral": {
+        "tx_hash": "0xe4c9bb82a72c2cf01290edf03eb8c9c8ffb9427a9556e782af07b1689d1f5196",
+        "block_number": 12224591,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xe4c9bb82a72c2cf01290edf03eb8c9c8ffb9427a9556e782af07b1689d1f5196",
+        "status": 1
+      },
+      "borrow": {
+        "tx_hash": "0xae4834106c6911370355a9018bdb78fc40bac5adc320c3a7d0ff80abef72bf8f",
+        "block_number": 12224611,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xae4834106c6911370355a9018bdb78fc40bac5adc320c3a7d0ff80abef72bf8f",
+        "status": 1
+      },
+      "repay": {
+        "tx_hash": "0x7b01aff9caae11dedcd9908ee60e713c477b21047cc5b0741a9370cec588157d",
+        "block_number": 12224613,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x7b01aff9caae11dedcd9908ee60e713c477b21047cc5b0741a9370cec588157d",
+        "status": 1
+      }
+    },
+    "all_4_core_smoke_txs_succeeded": true,
+    "smoke_test_verified_state": {
+      "poolTotalSuppliedWad": "500000000000000000000",
+      "borrowerTotalDebtWad": "0"
+    },
+    "etherscan_screenshots": [
+      "sepolia_01_lending_pool_contract.png",
+      "sepolia_02_price_oracle_contract.png",
+      "sepolia_03_deployer_all_7_contracts.png",
+      "sepolia_04_tx_deposit_lender.png",
+      "sepolia_05_tx_deposit_collateral_nft.png",
+      "sepolia_06_tx_borrow.png",
+      "sepolia_07_tx_repay.png"
+    ],
+    "live_rpc_read_verification": {
+      "rpc_host": "https://ethereum-sepolia-rpc.publicnode.com",
+      "connected": true,
+      "chain_id": 11155111,
+      "chain_id_matches": true,
+      "latest_block": 12235520,
+      "all_7_contracts_have_bytecode": true,
+      "bytecode_checks": {
+        "MyUSDT": true,
+        "CollateralNFT": true,
+        "CollateralReceiptNFT": true,
+        "DebtToken": true,
+        "LendingPositionNFT": true,
+        "LendingPool": true,
+        "PriceOracle": true
+      },
+      "all_4_core_smoke_receipts_verified": true,
+      "smoke_receipt_checks": {
+        "depositLender": {
+          "tx_hash": "0xca79806161e128a215c9a323e9d8f647cfa2b863e12c7010d156493ddbee6474",
+          "status": 1,
+          "block_number": 12224588,
+          "gas_used": 1109031,
+          "to": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+          "logs_count": 5,
+          "verified_via_rpc_host": "https://1rpc.io"
+        },
+        "depositCollateral": {
+          "tx_hash": "0xe4c9bb82a72c2cf01290edf03eb8c9c8ffb9427a9556e782af07b1689d1f5196",
+          "status": 1,
+          "block_number": 12224591,
+          "gas_used": 1668587,
+          "to": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+          "logs_count": 4,
+          "verified_via_rpc_host": "https://1rpc.io"
+        },
+        "borrow": {
+          "tx_hash": "0xae4834106c6911370355a9018bdb78fc40bac5adc320c3a7d0ff80abef72bf8f",
+          "status": 1,
+          "block_number": 12224611,
+          "gas_used": 1049647,
+          "to": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+          "logs_count": 5,
+          "verified_via_rpc_host": "https://1rpc.io"
+        },
+        "repay": {
+          "tx_hash": "0x7b01aff9caae11dedcd9908ee60e713c477b21047cc5b0741a9370cec588157d",
+          "status": 1,
+          "block_number": 12224613,
+          "gas_used": 432537,
+          "to": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+          "logs_count": 9,
+          "verified_via_rpc_host": "https://1rpc.io"
+        }
+      },
+      "live_pool_total_supplied_wad": "500000000000000000000",
+      "live_pool_total_borrowed_wad": "0",
+      "live_pool_available_liquidity_wad": "500000005327245053200"
+    }
+  }
+}
