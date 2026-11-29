@@ -1,0 +1,845 @@
+{
+  "task": "H04",
+  "owner": "Hung",
+  "executed_at_utc": "2026-11-29T06:40:02Z",
+  "local_gas_benchmark": {
+    "environment": "LOCAL_HARDHAT_31337",
+    "chain_id": 31337,
+    "evm_target": "paris",
+    "solc_version": "0.8.24",
+    "optimizer_runs": 200,
+    "total_deployment_gas": 9560809,
+    "deployments": [
+      {
+        "contract": "MyUSDT",
+        "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "tx_hash": "0x9705d97b58fe7114bcebab75253c7f2ada0e153c40a391332528f12b8b52476e",
+        "block_number": 1,
+        "status": 1,
+        "gas_used": 709269,
+        "effective_gas_price_wei": "1875000000",
+        "effective_gas_price_gwei": 1.875,
+        "actual_tx_fee_wei": "1329879375000000",
+        "actual_tx_fee_eth": "0.0013298794",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00003546",
+          "1_gwei_eth": "0.00070927",
+          "5_gwei_eth": "0.00354634",
+          "20_gwei_eth": "0.01418538"
+        }
+      },
+      {
+        "contract": "CollateralNFT",
+        "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "tx_hash": "0xef35d6837cc652c7819423fef163f0daa9267a9046bf7126e88a06b37669cc16",
+        "block_number": 2,
+        "status": 1,
+        "gas_used": 1388400,
+        "effective_gas_price_wei": "1768210877",
+        "effective_gas_price_gwei": 1.768211,
+        "actual_tx_fee_wei": "2454983981626800",
+        "actual_tx_fee_eth": "0.0024549840",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00006942",
+          "1_gwei_eth": "0.00138840",
+          "5_gwei_eth": "0.00694200",
+          "20_gwei_eth": "0.02776800"
+        }
+      },
+      {
+        "contract": "CollateralReceiptNFT",
+        "address": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+        "tx_hash": "0x7bc31ab744f678da18fedd6ee964032b0cc6cb96a33ddb6718ec6b0f0b886fec",
+        "block_number": 3,
+        "status": 1,
+        "gas_used": 1446430,
+        "effective_gas_price_wei": "1676628618",
+        "effective_gas_price_gwei": 1.676629,
+        "actual_tx_fee_wei": "2425125931933740",
+        "actual_tx_fee_eth": "0.0024251259",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00007232",
+          "1_gwei_eth": "0.00144643",
+          "5_gwei_eth": "0.00723215",
+          "20_gwei_eth": "0.02892860"
+        }
+      },
+      {
+        "contract": "DebtToken",
+        "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+        "tx_hash": "0xd01d0019604bf3681834509ead0d3f35dd6a241cef02301ad29f3f6b4f8d4ab7",
+        "block_number": 4,
+        "status": 1,
+        "gas_used": 725206,
+        "effective_gas_price_wei": "1596127941",
+        "effective_gas_price_gwei": 1.596128,
+        "actual_tx_fee_wei": "1157521559580846",
+        "actual_tx_fee_eth": "0.0011575216",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00003626",
+          "1_gwei_eth": "0.00072521",
+          "5_gwei_eth": "0.00362603",
+          "20_gwei_eth": "0.01450412"
+        }
+      },
+      {
+        "contract": "LendingPositionNFT",
+        "address": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+        "tx_hash": "0x900afe56eb54d707ef87619aa92119e27f47f827ae5d4d289fc414e726aa0992",
+        "block_number": 5,
+        "status": 1,
+        "gas_used": 1244470,
+        "effective_gas_price_wei": "1523413264",
+        "effective_gas_price_gwei": 1.523413,
+        "actual_tx_fee_wei": "1895842104650080",
+        "actual_tx_fee_eth": "0.0018958421",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00006222",
+          "1_gwei_eth": "0.00124447",
+          "5_gwei_eth": "0.00622235",
+          "20_gwei_eth": "0.02488940"
+        }
+      },
+      {
+        "contract": "LendingPool",
+        "address": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+        "tx_hash": "0x3c67cbbe9380a302a9321e733bec77bdcbb867c31bc6fd3ae53dc311e6847485",
+        "block_number": 6,
+        "status": 1,
+        "gas_used": 3390742,
+        "effective_gas_price_wei": "1460700657",
+        "effective_gas_price_gwei": 1.460701,
+        "actual_tx_fee_wei": "4952859067117494",
+        "actual_tx_fee_eth": "0.0049528591",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00016954",
+          "1_gwei_eth": "0.00339074",
+          "5_gwei_eth": "0.01695371",
+          "20_gwei_eth": "0.06781484"
+        }
+      },
+      {
+        "contract": "PriceOracle",
+        "address": "0x8A791620dd6260079BF849Dc5567aDC3F2FdC318",
+        "tx_hash": "0x61554ac9216f1e59018268efd39601b9e6a5409106571363cdc916fbdfb4fc8e",
+        "block_number": 10,
+        "status": 1,
+        "gas_used": 656292,
+        "effective_gas_price_wei": "1274611218",
+        "effective_gas_price_gwei": 1.274611,
+        "actual_tx_fee_wei": "836517145483656",
+        "actual_tx_fee_eth": "0.0008365171",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00003281",
+          "1_gwei_eth": "0.00065629",
+          "5_gwei_eth": "0.00328146",
+          "20_gwei_eth": "0.01312584"
+        }
+      }
+    ],
+    "core_operations": [
+      {
+        "operation": "depositLender",
+        "contract": "LendingPool",
+        "function": "depositLender(uint256)",
+        "collateral_mode": "N/A",
+        "tx_hash": "0xe1932d1355bab328bb9f02fb2c47f2bccd45138da28ec603902e86ce51530caf",
+        "block_number": 23,
+        "status": 1,
+        "logs_count": 5,
+        "gas_used": 281751,
+        "effective_gas_price_wei": "1048716919",
+        "effective_gas_price_gwei": 1.048717,
+        "actual_tx_fee_wei": "295477040645169",
+        "actual_tx_fee_eth": "0.0002954770",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00001409",
+          "1_gwei_eth": "0.00028175",
+          "5_gwei_eth": "0.00140876",
+          "20_gwei_eth": "0.00563502"
+        },
+        "notes": "Lender A nap 1,000 MyUSDT, mint LendingPositionNFT #1"
+      },
+      {
+        "operation": "depositCollateral (NFT)",
+        "contract": "LendingPool",
+        "function": "depositCollateral(uint256,bool)",
+        "collateral_mode": "NFT",
+        "tx_hash": "0x024f1bbd42d9fa279747cfdb29ac7185af2fc7746fdbb6684920d1f6945ed919",
+        "block_number": 25,
+        "status": 1,
+        "logs_count": 4,
+        "gas_used": 412239,
+        "effective_gas_price_wei": "1037357594",
+        "effective_gas_price_gwei": 1.037358,
+        "actual_tx_fee_wei": "427639257192966",
+        "actual_tx_fee_eth": "0.0004276393",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00002061",
+          "1_gwei_eth": "0.00041224",
+          "5_gwei_eth": "0.00206120",
+          "20_gwei_eth": "0.00824478"
+        },
+        "notes": "Borrower A khoa CollateralNFT #1 (1,000 MyUSDT), mint CollateralReceiptNFT #1"
+      },
+      {
+        "operation": "borrow",
+        "contract": "LendingPool",
+        "function": "borrow(uint256,string)",
+        "collateral_mode": "NFT",
+        "tx_hash": "0xe849817390a33c6ae9b07c41e9c8e253eb73e0e5ebfc777dacd63f257bd0240a",
+        "block_number": 26,
+        "status": 1,
+        "logs_count": 5,
+        "gas_used": 344868,
+        "effective_gas_price_wei": "1032752063",
+        "effective_gas_price_gwei": 1.032752,
+        "actual_tx_fee_wei": "356163138462684",
+        "actual_tx_fee_eth": "0.0003561631",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00001724",
+          "1_gwei_eth": "0.00034487",
+          "5_gwei_eth": "0.00172434",
+          "20_gwei_eth": "0.00689736"
+        },
+        "notes": "Borrower A vay 500 MyUSDT (LTV 50%), luu IPFS CID, mint 500 DebtToken"
+      },
+      {
+        "operation": "repay",
+        "contract": "LendingPool",
+        "function": "repay(uint256)",
+        "collateral_mode": "NFT",
+        "tx_hash": "0x4ce4e1447b364083962800651e23179e2b3763ea4a18e82929e1f1bdeefe5f40",
+        "block_number": 29,
+        "status": 1,
+        "logs_count": 9,
+        "gas_used": 220532,
+        "effective_gas_price_wei": "1021982215",
+        "effective_gas_price_gwei": 1.021982,
+        "actual_tx_fee_wei": "225379781838380",
+        "actual_tx_fee_eth": "0.0002253798",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00001103",
+          "1_gwei_eth": "0.00022053",
+          "5_gwei_eth": "0.00110266",
+          "20_gwei_eth": "0.00441064"
+        },
+        "notes": "Borrower A tra du goc + lai sau 60 ngay, burn DebtToken & mo khoa NFT #1"
+      },
+      {
+        "operation": "withdrawLender",
+        "contract": "LendingPool",
+        "function": "withdrawLender(uint256,uint256)",
+        "collateral_mode": "N/A",
+        "tx_hash": "0x24e35f328bc94a99e49e1292463352979e6d42bf7f4e7ca1186ecb122ca41443",
+        "block_number": 30,
+        "status": 1,
+        "logs_count": 5,
+        "gas_used": 116237,
+        "effective_gas_price_wei": "1019254638",
+        "effective_gas_price_gwei": 1.019255,
+        "actual_tx_fee_wei": "118475101357206",
+        "actual_tx_fee_eth": "0.0001184751",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00000581",
+          "1_gwei_eth": "0.00011624",
+          "5_gwei_eth": "0.00058119",
+          "20_gwei_eth": "0.00232474"
+        },
+        "notes": "Lender A rut toan bo 1,000 MyUSDT goc + lai, burn LendingPositionNFT #1"
+      },
+      {
+        "operation": "transferPositionNFT",
+        "contract": "LendingPositionNFT",
+        "function": "safeTransferFrom(address,address,uint256)",
+        "collateral_mode": "N/A",
+        "tx_hash": "0xd589c42611fe0509a5788b341d24a2bf7aaf6239f86e342c9f66ff8b3bf0d63b",
+        "block_number": 33,
+        "status": 1,
+        "logs_count": 1,
+        "gas_used": 57902,
+        "effective_gas_price_wei": "1012926416",
+        "effective_gas_price_gwei": 1.012926,
+        "actual_tx_fee_wei": "58650465339232",
+        "actual_tx_fee_eth": "0.0000586505",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00000290",
+          "1_gwei_eth": "0.00005790",
+          "5_gwei_eth": "0.00028951",
+          "20_gwei_eth": "0.00115804"
+        },
+        "notes": "Chuyen nhuong quyen thu hoi goc + lai LendingPositionNFT #2 tu Lender A sang B"
+      },
+      {
+        "operation": "depositCollateral (ERC-20)",
+        "contract": "LendingPool",
+        "function": "depositCollateral(uint256,bool)",
+        "collateral_mode": "ERC-20",
+        "tx_hash": "0x338586220700357b5ae793bf2bf55df4e0702175ffaa73ee7e7c0cbb276a5ed2",
+        "block_number": 37,
+        "status": 1,
+        "logs_count": 4,
+        "gas_used": 410365,
+        "effective_gas_price_wei": "1007590816",
+        "effective_gas_price_gwei": 1.007591,
+        "actual_tx_fee_wei": "413480005207840",
+        "actual_tx_fee_eth": "0.0004134800",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00002052",
+          "1_gwei_eth": "0.00041036",
+          "5_gwei_eth": "0.00205183",
+          "20_gwei_eth": "0.00820730"
+        },
+        "notes": "Borrower B khoa 1,000 token the chap ERC-20, mint CollateralReceiptNFT #2"
+      },
+      {
+        "operation": "liquidate (NFT)",
+        "contract": "LendingPool",
+        "function": "liquidate(address)",
+        "collateral_mode": "NFT",
+        "tx_hash": "0xdc4ee77bdf1e6b31a83edfcac43b710af883421f305578a355b2b8ec0d925cdf",
+        "block_number": 44,
+        "status": 1,
+        "logs_count": 8,
+        "gas_used": 229329,
+        "effective_gas_price_wei": "1003003522",
+        "effective_gas_price_gwei": 1.003004,
+        "actual_tx_fee_wei": "230017794696738",
+        "actual_tx_fee_eth": "0.0002300178",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00001147",
+          "1_gwei_eth": "0.00022933",
+          "5_gwei_eth": "0.00114664",
+          "20_gwei_eth": "0.00458658"
+        },
+        "notes": "Liquidator thanh ly khoan vay HF=0.96, thu giu CollateralNFT #2 & burn DebtToken"
+      },
+      {
+        "operation": "liquidate (ERC-20)",
+        "contract": "LendingPool",
+        "function": "liquidate(address)",
+        "collateral_mode": "ERC-20",
+        "tx_hash": "0x5e45edd2ffe629a52fbdcc0fe08e9a1afb3ddadf3153f02643cee46ec2d37e44",
+        "block_number": 45,
+        "status": 1,
+        "logs_count": 9,
+        "gas_used": 210700,
+        "effective_gas_price_wei": "1002630952",
+        "effective_gas_price_gwei": 1.002631,
+        "actual_tx_fee_wei": "211254341586400",
+        "actual_tx_fee_eth": "0.0002112543",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00001053",
+          "1_gwei_eth": "0.00021070",
+          "5_gwei_eth": "0.00105350",
+          "20_gwei_eth": "0.00421400"
+        },
+        "notes": "Liquidator thanh ly ERC-20 (+5% Liquidation Bonus), hoan phan du cho Borrower B"
+      }
+    ],
+    "helper_operations": [
+      {
+        "operation": "faucet",
+        "contract": "MyUSDT",
+        "function": "faucet(address,uint256)",
+        "collateral_mode": "N/A",
+        "tx_hash": "0x0bf19ee435d79f6f440e7d0e85ef02d3182107487ac034df5bb0e7a176a62047",
+        "block_number": 12,
+        "status": 1,
+        "logs_count": 2,
+        "gas_used": 53281,
+        "effective_gas_price_wei": "1210954214",
+        "effective_gas_price_gwei": 1.210954,
+        "actual_tx_fee_wei": "64520851476134",
+        "actual_tx_fee_eth": "0.0000645209",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00000266",
+          "1_gwei_eth": "0.00005328",
+          "5_gwei_eth": "0.00026640",
+          "20_gwei_eth": "0.00106562"
+        },
+        "notes": "Cap phat 1,000 MyUSDT cho vi thu nghiem"
+      },
+      {
+        "operation": "approve_erc20",
+        "contract": "MyUSDT",
+        "function": "approve(address,uint256)",
+        "collateral_mode": "N/A",
+        "tx_hash": "0x9fe561de93ab286cd23bf8d779f651fc4693c10c6ebc857a3462acfb276a6744",
+        "block_number": 22,
+        "status": 1,
+        "logs_count": 1,
+        "gas_used": 46406,
+        "effective_gas_price_wei": "1055664178",
+        "effective_gas_price_gwei": 1.055664,
+        "actual_tx_fee_wei": "48989151844268",
+        "actual_tx_fee_eth": "0.0000489892",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00000232",
+          "1_gwei_eth": "0.00004641",
+          "5_gwei_eth": "0.00023203",
+          "20_gwei_eth": "0.00092812"
+        },
+        "notes": "Cap quyen allowance ERC-20 truoc depositLender/repay"
+      },
+      {
+        "operation": "approve_erc721",
+        "contract": "CollateralNFT",
+        "function": "approve(address,uint256)",
+        "collateral_mode": "NFT",
+        "tx_hash": "0x9391433e27558ea712629594a5aee29ab3046bdf4b491345ea5b63d50a8b7745",
+        "block_number": 24,
+        "status": 1,
+        "logs_count": 1,
+        "gas_used": 48691,
+        "effective_gas_price_wei": "1042684496",
+        "effective_gas_price_gwei": 1.042684,
+        "actual_tx_fee_wei": "50769350794736",
+        "actual_tx_fee_eth": "0.0000507694",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00000243",
+          "1_gwei_eth": "0.00004869",
+          "5_gwei_eth": "0.00024346",
+          "20_gwei_eth": "0.00097382"
+        },
+        "notes": "Cap quyen chuyen CollateralNFT #1 cho LendingPool"
+      },
+      {
+        "operation": "setPriceMultiplierBps",
+        "contract": "PriceOracle",
+        "function": "setPriceMultiplierBps(uint256)",
+        "collateral_mode": "N/A",
+        "tx_hash": "0xb5c176b4ab16686f727d915a1bb9243f978fd102571d9ba53de7f2a88aa8f09c",
+        "block_number": 42,
+        "status": 1,
+        "logs_count": 2,
+        "gas_used": 35221,
+        "effective_gas_price_wei": "1003921442",
+        "effective_gas_price_gwei": 1.003921,
+        "actual_tx_fee_wei": "35359117108682",
+        "actual_tx_fee_eth": "0.0000353591",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00000176",
+          "1_gwei_eth": "0.00003522",
+          "5_gwei_eth": "0.00017610",
+          "20_gwei_eth": "0.00070442"
+        },
+        "notes": "Admin giam gia gia lap -40% tren Local Hardhat (6000 BPS -> HF = 0.96)"
+      }
+    ],
+    "standard_4_step_core_gas_total": 1375627
+  },
+  "sepolia_receipt_benchmark": {
+    "environment": "SEPOLIA_TESTNET_11155111",
+    "available": true,
+    "chain_id": 11155111,
+    "deployer": "0x3bEda0f07bf14749B907707b6D48135f2B1a73E7",
+    "deployed_at": "2026-11-27T16:46:48+00:00",
+    "verify_live_rpc_requested": true,
+    "live_connected": true,
+    "primary_rpc_host": "https://ethereum-sepolia-rpc.publicnode.com",
+    "latest_block": 12235152,
+    "all_7_deploy_receipts_verified_live": true,
+    "all_4_smoke_receipts_verified_live": true,
+    "deployments": [
+      {
+        "contract": "MyUSDT",
+        "address": "0xAaB07940F52BB7C105D17681f896E648b8A39881",
+        "tx_hash": "0x9f44c3e3b087ce4c77305efdfcdc7f786ab1f6d0d97f335cb5f1f5cd82f0ec8e",
+        "block_number": 12224514,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x9f44c3e3b087ce4c77305efdfcdc7f786ab1f6d0d97f335cb5f1f5cd82f0ec8e",
+        "receipt_verified_live": true,
+        "verified_via_rpc_host": "https://1rpc.io",
+        "status": 1,
+        "logs_count": 2,
+        "gas_used": 4536325,
+        "effective_gas_price_wei": "16",
+        "effective_gas_price_gwei": 0.0,
+        "actual_tx_fee_wei": "72581200",
+        "actual_tx_fee_eth": "0.0000000001",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00022682",
+          "1_gwei_eth": "0.00453632",
+          "5_gwei_eth": "0.02268163",
+          "20_gwei_eth": "0.09072650"
+        }
+      },
+      {
+        "contract": "CollateralNFT",
+        "address": "0x19D6c92fd592f5B077189D4300a8737532506500",
+        "tx_hash": "0xa1343649a5ecfca3647a3a6cc9f291d1de0ee67c1b382e7c9ea4da8e3654fc3c",
+        "block_number": 12224515,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xa1343649a5ecfca3647a3a6cc9f291d1de0ee67c1b382e7c9ea4da8e3654fc3c",
+        "receipt_verified_live": true,
+        "verified_via_rpc_host": "https://1rpc.io",
+        "status": 1,
+        "logs_count": 1,
+        "gas_used": 9498334,
+        "effective_gas_price_wei": "16",
+        "effective_gas_price_gwei": 0.0,
+        "actual_tx_fee_wei": "151973344",
+        "actual_tx_fee_eth": "0.0000000002",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00047492",
+          "1_gwei_eth": "0.00949833",
+          "5_gwei_eth": "0.04749167",
+          "20_gwei_eth": "0.18996668"
+        }
+      },
+      {
+        "contract": "CollateralReceiptNFT",
+        "address": "0x37daF2FA967b3A72024Ad7ED0BBCe889ab63f858",
+        "tx_hash": "0xf3621c54c7fff81621fe1a01a767caca0734fe8134375e570add4039ed921940",
+        "block_number": 12224516,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xf3621c54c7fff81621fe1a01a767caca0734fe8134375e570add4039ed921940",
+        "receipt_verified_live": true,
+        "verified_via_rpc_host": "https://1rpc.io",
+        "status": 1,
+        "logs_count": 1,
+        "gas_used": 9911522,
+        "effective_gas_price_wei": "16",
+        "effective_gas_price_gwei": 0.0,
+        "actual_tx_fee_wei": "158584352",
+        "actual_tx_fee_eth": "0.0000000002",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00049558",
+          "1_gwei_eth": "0.00991152",
+          "5_gwei_eth": "0.04955761",
+          "20_gwei_eth": "0.19823044"
+        }
+      },
+      {
+        "contract": "DebtToken",
+        "address": "0x5893DE5fe88057dBdE28672C9d85Dcf2FdAaBc92",
+        "tx_hash": "0x711a426c32af6ac9dbc02dd7787766d882e1510ee2ddc10bd57c8241f9e64768",
+        "block_number": 12224517,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x711a426c32af6ac9dbc02dd7787766d882e1510ee2ddc10bd57c8241f9e64768",
+        "receipt_verified_live": true,
+        "verified_via_rpc_host": "https://1rpc.io",
+        "status": 1,
+        "logs_count": 1,
+        "gas_used": 4797892,
+        "effective_gas_price_wei": "16",
+        "effective_gas_price_gwei": 0.0,
+        "actual_tx_fee_wei": "76766272",
+        "actual_tx_fee_eth": "0.0000000001",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00023989",
+          "1_gwei_eth": "0.00479789",
+          "5_gwei_eth": "0.02398946",
+          "20_gwei_eth": "0.09595784"
+        }
+      },
+      {
+        "contract": "LendingPositionNFT",
+        "address": "0x288bD02c150b2eEC0FCB82331791AB2dcC37C79F",
+        "tx_hash": "0xa7247f8f3dea94dc3f5e3b66f5bbd893b81fd4f409d287af627bc0b6a83d87a4",
+        "block_number": 12224518,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xa7247f8f3dea94dc3f5e3b66f5bbd893b81fd4f409d287af627bc0b6a83d87a4",
+        "receipt_verified_live": true,
+        "verified_via_rpc_host": "https://1rpc.io",
+        "status": 1,
+        "logs_count": 1,
+        "gas_used": 8467168,
+        "effective_gas_price_wei": "15",
+        "effective_gas_price_gwei": 0.0,
+        "actual_tx_fee_wei": "127007520",
+        "actual_tx_fee_eth": "0.0000000001",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00042336",
+          "1_gwei_eth": "0.00846717",
+          "5_gwei_eth": "0.04233584",
+          "20_gwei_eth": "0.16934336"
+        }
+      },
+      {
+        "contract": "LendingPool",
+        "address": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+        "tx_hash": "0x59dcb57103917c5357ccb7910dd8e0f34f5d4ab6e0232ecad00128306987dd19",
+        "block_number": 12224519,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x59dcb57103917c5357ccb7910dd8e0f34f5d4ab6e0232ecad00128306987dd19",
+        "receipt_verified_live": true,
+        "verified_via_rpc_host": "https://1rpc.io",
+        "status": 1,
+        "logs_count": 1,
+        "gas_used": 23695376,
+        "effective_gas_price_wei": "15",
+        "effective_gas_price_gwei": 0.0,
+        "actual_tx_fee_wei": "355430640",
+        "actual_tx_fee_eth": "0.0000000004",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00118477",
+          "1_gwei_eth": "0.02369538",
+          "5_gwei_eth": "0.11847688",
+          "20_gwei_eth": "0.47390752"
+        }
+      },
+      {
+        "contract": "PriceOracle",
+        "address": "0x85cdeb0BA90C69006D61f13F131BC03f16Da484a",
+        "tx_hash": "0x8a4fb3fc4f38d8e178a6a727f73af188391410cd9b93d5dc106aa2acd28dfb4f",
+        "block_number": 12224540,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x8a4fb3fc4f38d8e178a6a727f73af188391410cd9b93d5dc106aa2acd28dfb4f",
+        "receipt_verified_live": true,
+        "verified_via_rpc_host": "https://1rpc.io",
+        "status": 1,
+        "logs_count": 1,
+        "gas_used": 4343000,
+        "effective_gas_price_wei": "15",
+        "effective_gas_price_gwei": 0.0,
+        "actual_tx_fee_wei": "65145000",
+        "actual_tx_fee_eth": "0.0000000001",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00021715",
+          "1_gwei_eth": "0.00434300",
+          "5_gwei_eth": "0.02171500",
+          "20_gwei_eth": "0.08686000"
+        }
+      }
+    ],
+    "core_smoke_operations": [
+      {
+        "operation": "depositLender",
+        "tx_hash": "0xca79806161e128a215c9a323e9d8f647cfa2b863e12c7010d156493ddbee6474",
+        "block_number": 12224588,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xca79806161e128a215c9a323e9d8f647cfa2b863e12c7010d156493ddbee6474",
+        "manifest_status": 1,
+        "receipt_verified_live": true,
+        "verified_via_rpc_host": "https://1rpc.io",
+        "status": 1,
+        "to": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+        "logs_count": 5,
+        "gas_used": 1109031,
+        "effective_gas_price_wei": "17",
+        "effective_gas_price_gwei": 0.0,
+        "actual_tx_fee_wei": "18853527",
+        "actual_tx_fee_eth": "0.0000000000",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00005545",
+          "1_gwei_eth": "0.00110903",
+          "5_gwei_eth": "0.00554516",
+          "20_gwei_eth": "0.02218062"
+        }
+      },
+      {
+        "operation": "depositCollateral",
+        "tx_hash": "0xe4c9bb82a72c2cf01290edf03eb8c9c8ffb9427a9556e782af07b1689d1f5196",
+        "block_number": 12224591,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xe4c9bb82a72c2cf01290edf03eb8c9c8ffb9427a9556e782af07b1689d1f5196",
+        "manifest_status": 1,
+        "receipt_verified_live": true,
+        "verified_via_rpc_host": "https://1rpc.io",
+        "status": 1,
+        "to": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+        "logs_count": 4,
+        "gas_used": 1668587,
+        "effective_gas_price_wei": "18",
+        "effective_gas_price_gwei": 0.0,
+        "actual_tx_fee_wei": "30034566",
+        "actual_tx_fee_eth": "0.0000000000",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00008343",
+          "1_gwei_eth": "0.00166859",
+          "5_gwei_eth": "0.00834293",
+          "20_gwei_eth": "0.03337174"
+        }
+      },
+      {
+        "operation": "borrow",
+        "tx_hash": "0xae4834106c6911370355a9018bdb78fc40bac5adc320c3a7d0ff80abef72bf8f",
+        "block_number": 12224611,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xae4834106c6911370355a9018bdb78fc40bac5adc320c3a7d0ff80abef72bf8f",
+        "manifest_status": 1,
+        "receipt_verified_live": true,
+        "verified_via_rpc_host": "https://1rpc.io",
+        "status": 1,
+        "to": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+        "logs_count": 5,
+        "gas_used": 1049647,
+        "effective_gas_price_wei": "19",
+        "effective_gas_price_gwei": 0.0,
+        "actual_tx_fee_wei": "19943293",
+        "actual_tx_fee_eth": "0.0000000000",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00005248",
+          "1_gwei_eth": "0.00104965",
+          "5_gwei_eth": "0.00524824",
+          "20_gwei_eth": "0.02099294"
+        }
+      },
+      {
+        "operation": "repay",
+        "tx_hash": "0x7b01aff9caae11dedcd9908ee60e713c477b21047cc5b0741a9370cec588157d",
+        "block_number": 12224613,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x7b01aff9caae11dedcd9908ee60e713c477b21047cc5b0741a9370cec588157d",
+        "manifest_status": 1,
+        "receipt_verified_live": true,
+        "verified_via_rpc_host": "https://1rpc.io",
+        "status": 1,
+        "to": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+        "logs_count": 9,
+        "gas_used": 432537,
+        "effective_gas_price_wei": "20",
+        "effective_gas_price_gwei": 0.0,
+        "actual_tx_fee_wei": "8650740",
+        "actual_tx_fee_eth": "0.0000000000",
+        "reference_fees_eth": {
+          "0.05_gwei_eth": "0.00002163",
+          "1_gwei_eth": "0.00043254",
+          "5_gwei_eth": "0.00216269",
+          "20_gwei_eth": "0.00865074"
+        }
+      }
+    ]
+  },
+  "ipfs_performance_benchmark": {
+    "timer": "time.perf_counter()",
+    "storage_mode_primary": "local_store (CIDv1 raw-leaves, AES-256-GCM, offline-reproducible)",
+    "iterations_per_stage": 10,
+    "stages": {
+      "pdf_generation_reportlab": {
+        "iterations": 10,
+        "min_ms": 16.351,
+        "avg_ms": 16.595,
+        "median_ms": 16.492,
+        "p95_ms": 17.689,
+        "max_ms": 17.689,
+        "payload_bytes": 87279,
+        "sha256_sample": "44960ce49b66a8c45a2181f2d86895020d06a204f0c7955f1409383bab2b355c"
+      },
+      "sha256_hashing": {
+        "iterations": 10,
+        "min_ms": 0.04,
+        "avg_ms": 0.041,
+        "median_ms": 0.041,
+        "p95_ms": 0.041,
+        "max_ms": 0.041,
+        "payload_bytes": 87279
+      },
+      "aes_256_gcm_encrypt": {
+        "iterations": 10,
+        "min_ms": 0.28,
+        "avg_ms": 0.289,
+        "median_ms": 0.287,
+        "p95_ms": 0.314,
+        "max_ms": 0.314,
+        "plaintext_bytes": 87279,
+        "ciphertext_envelope_bytes": 117264
+      },
+      "ipfs_upload_encrypted_pdf_only": {
+        "iterations": 10,
+        "min_ms": 1.756,
+        "avg_ms": 4.218,
+        "median_ms": 2.176,
+        "p95_ms": 18.844,
+        "max_ms": 18.844,
+        "payload_bytes": 117264,
+        "sample_cid": "bafkreigkxuxurmd2bwmfnem2f7twtsd3zr2sqfah37yut5wmfnrd2233hq"
+      },
+      "end_to_end_pdf_sha256_encrypt_upload": {
+        "iterations": 10,
+        "min_ms": 25.425,
+        "avg_ms": 32.415,
+        "median_ms": 33.258,
+        "p95_ms": 36.115,
+        "max_ms": 36.115,
+        "plaintext_bytes": 87279,
+        "sample_cid": "bafkreifr5es5jbghkfveyqakhe3bms6a77a4cvhuodryyjjsdf5cndmkqm"
+      },
+      "ipfs_upload_credit_report_encrypted": {
+        "iterations": 10,
+        "min_ms": 7.687,
+        "avg_ms": 16.718,
+        "median_ms": 17.144,
+        "p95_ms": 19.97,
+        "max_ms": 19.97,
+        "plaintext_bytes": 2145,
+        "sample_cid": "bafkreibhqpdxrrpzo4c75pedzlt2w4sgxqobuyxp3hisoblkus75s5klsa"
+      },
+      "ipfs_upload_audit_logs_public": {
+        "iterations": 10,
+        "min_ms": 7.813,
+        "avg_ms": 13.37,
+        "median_ms": 13.3,
+        "p95_ms": 20.266,
+        "max_ms": 20.266,
+        "plaintext_bytes": 5351,
+        "sample_cid": "bafkreihddsoznlgskgt4woovxjvcc36myftdehj7uylqvnelvyxnfdmt44"
+      },
+      "gateway_retrieve_decrypt_verify_pdf": {
+        "iterations": 10,
+        "min_ms": 0.792,
+        "avg_ms": 0.939,
+        "median_ms": 0.921,
+        "p95_ms": 1.129,
+        "max_ms": 1.129,
+        "plaintext_bytes": 87279
+      },
+      "gateway_retrieve_decrypt_verify_credit_report": {
+        "iterations": 10,
+        "min_ms": 0.305,
+        "avg_ms": 0.37,
+        "median_ms": 0.35,
+        "p95_ms": 0.5,
+        "max_ms": 0.5,
+        "plaintext_bytes": 2145
+      },
+      "gateway_retrieve_verify_audit_logs_public": {
+        "iterations": 10,
+        "min_ms": 0.227,
+        "avg_ms": 0.243,
+        "median_ms": 0.234,
+        "p95_ms": 0.276,
+        "max_ms": 0.276,
+        "plaintext_bytes": 5351
+      }
+    },
+    "fastapi_ui_http_path": {
+      "enabled": true,
+      "endpoint_create_agreement": "POST /api/ipfs/create-agreement",
+      "endpoint_retrieve": "GET /api/ipfs/documents/{cid}/retrieve",
+      "create_agreement_http_200": {
+        "iterations": 10,
+        "min_ms": 120.017,
+        "avg_ms": 124.734,
+        "median_ms": 123.373,
+        "p95_ms": 136.777,
+        "max_ms": 136.777,
+        "sample_cid": "bafkreid53qiz3rsdtailjr3obut24nra5id263uv2wl25gzkpu4oxeexu4"
+      },
+      "retrieve_pdf_owner_http_200": {
+        "iterations": 10,
+        "min_ms": 3.092,
+        "avg_ms": 3.434,
+        "median_ms": 3.334,
+        "p95_ms": 4.047,
+        "max_ms": 4.047
+      },
+      "retrieve_pdf_unauthorized_lender_http_403": {
+        "iterations": 10,
+        "min_ms": 2.132,
+        "avg_ms": 2.357,
+        "median_ms": 2.291,
+        "p95_ms": 2.814,
+        "max_ms": 2.814
+      },
+      "retrieve_audit_logs_public_http_200": {
+        "iterations": 10,
+        "min_ms": 2.556,
+        "avg_ms": 2.915,
+        "median_ms": 2.803,
+        "p95_ms": 3.62,
+        "max_ms": 3.62
+      }
+    },
+    "live_kubo_probe": {
+      "kubo_live_available": false,
+      "kubo_api_host": "http://127.0.0.1:5001",
+      "note": "IPFS Kubo daemon khong bat trong phien do (IPFSUploadError); doi chieu ghim song Kubo v0.43.2 da duoc xac minh tai reports/Quan/q03_q04_ipfs_e2e_validation.md."
+    }
+  },
+  "generated_charts": [
+    "reports/Hung/charts/h04_gas_benchmark.png",
+    "reports/Hung/charts/h04_ipfs_latency_benchmark.png"
+  ]
+}
