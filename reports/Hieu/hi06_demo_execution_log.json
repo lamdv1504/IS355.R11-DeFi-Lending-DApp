@@ -1,0 +1,585 @@
+{
+  "task": "HI06",
+  "owner": "Hieu",
+  "executed_at_utc": "2026-11-29T06:03:43Z",
+  "environment": "LOCAL_HARDHAT_DEMO",
+  "chain_id": 31337,
+  "contracts": {
+    "MyUSDT": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "CollateralNFT": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "CollateralReceiptNFT": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "DebtToken": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "LendingPositionNFT": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+    "LendingPool": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+    "PriceOracle": "0x8A791620dd6260079BF849Dc5567aDC3F2FdC318"
+  },
+  "accounts": {
+    "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "lender_a": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "borrower_a": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "lender_b": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "liquidator": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "borrower_b": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc"
+  },
+  "standard_4_step": {
+    "step_1_lender_deposit": {
+      "lender": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "deposit_amount_wad": "1000000000000000000000",
+      "deposit_amount_display": "1000.000000",
+      "position_id": 1,
+      "position_nft_owner": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "pool_total_supplied_wad": "1000000000000000000000",
+      "pool_available_liquidity_wad": "1000000000000000000000",
+      "tx_hash": "0xbbb51f476b0db518ddb23a1224c4f5855c2f12e87768ee9a4c4a22458eb6a934",
+      "gas_used": 276951,
+      "block_number": 16
+    },
+    "step_2_collateral_and_borrow": {
+      "borrower": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "collateral_nft_id": 1,
+      "collateral_receipt_nft_id": 1,
+      "collateral_valuation_wad": "1000000000000000000000",
+      "max_borrowable_wad": "700000000000000000000",
+      "borrow_amount_wad": "500000000000000000000",
+      "borrow_amount_display": "500.000000",
+      "debt_token_balance_wad": "500000000000000000000",
+      "ltv_bps": 5000,
+      "ltv_percent": 50.0,
+      "health_factor_wad": "1600000000000000000",
+      "health_factor_display": "1.6000",
+      "risk_status": "SAFE",
+      "pool_available_liquidity_wad": "500000000000000000000",
+      "agreement": {
+        "agreement_id": "Q03-f20dc976-25c3-400b-b64b-3fb261dfc49c",
+        "cid": "bafkreify4nnqjeq6bk2frlughtahmxebpmeedytnkreihvqrdnet3yieae",
+        "pdf_plaintext_sha256": "0edced9ba4712fc640c896dae322949774d2a262cc6916fee474d7049dfd3b77",
+        "encrypted_ipfs_sha256": "b8e35b04921e0ab458ae863cc0765c817b0841e26d544883d6111b493de10401",
+        "pre_borrow_tx_hash": null,
+        "bound_tx_hash": "0x743a802846e94a0b82c47fbd82ed0bd214b5627e63592de88a9c6be806f3d559",
+        "bound_loan_id": "LOAN-LOCAL-0x3C44CdDd-19",
+        "owner_pdf_retrieve_verified": true,
+        "unauthorized_lender_retrieve_http_status": 403
+      },
+      "deposit_collateral_tx_hash": "0xd3ddeca0ea072c272aaa68d71d7dfbc943b3372850a1255eadb97d817d91caa4",
+      "deposit_collateral_gas_used": 412239,
+      "borrow_tx_hash": "0x743a802846e94a0b82c47fbd82ed0bd214b5627e63592de88a9c6be806f3d559",
+      "borrow_gas_used": 344868
+    },
+    "step_3_time_travel_and_repay": {
+      "fast_forward": {
+        "chain_id": 31337,
+        "seconds_requested": 5184000,
+        "seconds_elapsed": 5184000,
+        "days_elapsed": 60.0,
+        "timestamp_before": 1795932230,
+        "timestamp_after": 1801116230,
+        "block_before": 19,
+        "block_after": 20,
+        "environment": "LOCAL_DEMO_ONLY"
+      },
+      "accrued_interest_preview_wad": "8219178082191780500",
+      "accrued_interest_preview_display": "8.219178",
+      "actual_payment_wad": "508219181253170979000",
+      "actual_payment_display": "508.219181",
+      "principal_paid_wad": "500000000000000000000",
+      "interest_paid_wad": "8219181253170979000",
+      "interest_paid_display": "8.219181",
+      "remaining_debt_wad": "0",
+      "debt_token_balance_after_wad": "0",
+      "collateral_nft_owner_after": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "active_receipt_id_after": 0,
+      "tx_hash": "0x6ed04edddfd31f278a6b66d3f9c16f9cc39b5e7595719c187c0fc885265290bc",
+      "gas_used": 220551
+    },
+    "step_4_lender_withdraw": {
+      "lender": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "position_id": 1,
+      "claimable_wad": "1008219181253170979000",
+      "claimable_display": "1008.219181",
+      "principal_withdrawn_wad": "1000000000000000000000",
+      "interest_withdrawn_wad": "8219181253170979000",
+      "interest_withdrawn_display": "8.219181",
+      "lender_final_myusdt_wad": "1008219181253170979000",
+      "lender_final_myusdt_display": "1008.219181",
+      "position_active_after": false,
+      "tx_hash": "0x8c9b7815e0b987f4c3d57d948f92471b3a033e5bc5ba0fe419fa548f27c5f379",
+      "gas_used": 129917
+    }
+  },
+  "extended_scenarios": {
+    "nft_position_transfer": {
+      "position_id": 2,
+      "from_lender": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to_lender": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "owner_after_transfer": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "former_owner_blocked_code": "NotPositionOwner",
+      "lender_b_withdrawn_wad": "1000000000000000000000",
+      "lender_b_withdrawn_display": "1000.000000",
+      "deposit_tx_hash": "0x3102bfeff43d6910c70702e8dc9b740c967fada336e75897509dedf9cde97e12",
+      "transfer_tx_hash": "0x18273604b0762bd320dedb827bf346344167bd0a51ee93acb0f36eb9d4979950",
+      "transfer_gas_used": 57902,
+      "withdraw_tx_hash": "0xbfff8316e4437b5319ffbce5b563adeb1f055f1e09b9fb069d7357f45601f3a3"
+    },
+    "security_constraints": [
+      {
+        "check": "borrow_exceeds_70_percent_ltv",
+        "expected_code": "ExceedsMaxLTV",
+        "decoded_code": "ExceedsMaxLTV",
+        "selector": "0xd83e978f",
+        "http_status": 400,
+        "message_vi": "Vượt trần tỷ lệ thế chấp tối đa 70% LTV: tổng nợ yêu cầu 750.0000 MyUSDT vượt hạn mức tối đa cho phép 700.0000 MyUSDT.",
+        "passed": true
+      },
+      {
+        "check": "withdraw_exceeds_real_pool_liquidity",
+        "expected_code": "InsufficientPoolLiquidity",
+        "decoded_code": "InsufficientPoolLiquidity",
+        "selector": "0x7d61b360",
+        "http_status": 409,
+        "message_vi": "Pool không đủ thanh khoản rỗi: yêu cầu 600.0000 MyUSDT nhưng số dư khả dụng thực tế hiện chỉ còn 500.0000 MyUSDT.",
+        "passed": true
+      },
+      {
+        "check": "unauthorized_debt_token_mint",
+        "expected_code": "UnauthorizedPool",
+        "decoded_code": "UnauthorizedPool",
+        "selector": "0x38c4e038",
+        "http_status": 403,
+        "message_vi": "Thao tác chỉ được phép gọi nội bộ từ hợp đồng LendingPool đã liên kết.",
+        "passed": true
+      },
+      {
+        "check": "unauthorized_receipt_nft_mint",
+        "expected_code": "UnauthorizedPool",
+        "decoded_code": "UnauthorizedPool",
+        "selector": "0x38c4e038",
+        "http_status": 403,
+        "message_vi": "Thao tác chỉ được phép gọi nội bộ từ hợp đồng LendingPool đã liên kết.",
+        "passed": true
+      },
+      {
+        "check": "unauthorized_oracle_price_update",
+        "expected_code": "OwnableUnauthorizedAccount",
+        "decoded_code": "OwnableUnauthorizedAccount",
+        "selector": "0x118cdaa7",
+        "http_status": 403,
+        "message_vi": "Ví 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC không có quyền chủ sở hữu (onlyOwner) để cập nhật cấu hình hoặc giá PriceOracle.",
+        "passed": true
+      },
+      {
+        "check": "premature_liquidation_when_hf_safe",
+        "expected_code": "HealthFactorSafe",
+        "decoded_code": "HealthFactorSafe",
+        "selector": "0x053bbeed",
+        "http_status": 400,
+        "message_vi": "Khoản vay vẫn an toàn (Health Factor = 1.6000 >= 1.00), chưa đủ điều kiện thanh lý.",
+        "passed": true
+      },
+      {
+        "check": "former_lender_blocked_after_position_nft_transfer",
+        "expected_code": "NotPositionOwner",
+        "decoded_code": "NotPositionOwner",
+        "selector": "0x606840e0",
+        "http_status": 403,
+        "message_vi": "Ví 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 không phải chủ sở hữu hiện tại của LendingPositionNFT #2. Chỉ chủ sở hữu hiện tại của NFT mới có quyền rút gốc và lãi.",
+        "passed": true
+      }
+    ],
+    "oracle_price_drop_and_liquidation": {
+      "borrower": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "liquidator": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "collateral_nft_id": 2,
+      "hf_before_drop_display": "1.6000",
+      "hf_after_40_percent_drop_display": "0.9600",
+      "status_after_drop": "LIQUIDATABLE",
+      "remained_active_before_liquidate_tx": true,
+      "debt_covered_wad": "500000004756468797500",
+      "debt_covered_display": "500.000005",
+      "collateral_seized_wad": "600000000000000000000",
+      "collateral_nft_owner_after": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "borrower_debt_token_after_wad": "0",
+      "lender_b_recovered_wad": "1000000004756468797000",
+      "lender_b_recovered_display": "1000.000005",
+      "oracle_drop_tx_hash": "0x9555c25dd29eb326d88553081b8f7faeb70b0cfa72bdbf02445a58d584d4fec0",
+      "liquidate_tx_hash": "0xf14c0f27edb5e1f2aee458177d644be7e5cb99dc60dc51f0c86e51f14617eb2a",
+      "liquidate_gas_used": 229158,
+      "pool_recovery_withdraw_tx_hash": "0x0576d39069c76079e2c7601dd01ac9c96b70cc0b0eee4daccc6839115a8a0a40"
+    }
+  },
+  "demo_transaction_metrics": {
+    "total_demo_transactions": 26,
+    "successful_demo_transactions": 26,
+    "unexpected_demo_errors": 0,
+    "rubric_max_errors_allowed": 1,
+    "rubric_error_budget_passed": true,
+    "transactions": [
+      {
+        "step": "setup",
+        "action": "faucet_lender_a_1000",
+        "tx_hash": "0x0bf19ee435d79f6f440e7d0e85ef02d3182107487ac034df5bb0e7a176a62047",
+        "block_number": 12,
+        "gas_used": 53281,
+        "status": 1
+      },
+      {
+        "step": "setup",
+        "action": "faucet_borrower_a_interest_buffer",
+        "tx_hash": "0xfa55bd9b60a43c463a6e4e3b98636940ec35491be6b773548c2779c38b8263da",
+        "block_number": 13,
+        "gas_used": 53269,
+        "status": 1
+      },
+      {
+        "step": "setup",
+        "action": "mint_collateral_nft_1_for_borrower_a",
+        "tx_hash": "0x7acaec74680e989cc4c3ebd505a8f00ddd8bccf14f440509e9dcfe4443be925d",
+        "block_number": 14,
+        "gas_used": 173502,
+        "status": 1
+      },
+      {
+        "step": "step_1_lender_deposit",
+        "action": "approve_myusdt_lender_a",
+        "tx_hash": "0x7382683613d8996f57060011d3d9ed850267b9fc411c246ce4d52c268a54b118",
+        "block_number": 15,
+        "gas_used": 46406,
+        "status": 1
+      },
+      {
+        "step": "step_1_lender_deposit",
+        "action": "depositLender_1000",
+        "tx_hash": "0xbbb51f476b0db518ddb23a1224c4f5855c2f12e87768ee9a4c4a22458eb6a934",
+        "block_number": 16,
+        "gas_used": 276951,
+        "status": 1
+      },
+      {
+        "step": "step_2_collateral_and_borrow",
+        "action": "approve_collateral_nft_1",
+        "tx_hash": "0xf1afc32759bcb01b2286f83bef0059601fff8ff3c8b8afb040f5a10fb2c3e049",
+        "block_number": 17,
+        "gas_used": 48691,
+        "status": 1
+      },
+      {
+        "step": "step_2_collateral_and_borrow",
+        "action": "depositCollateral_nft_1",
+        "tx_hash": "0xd3ddeca0ea072c272aaa68d71d7dfbc943b3372850a1255eadb97d817d91caa4",
+        "block_number": 18,
+        "gas_used": 412239,
+        "status": 1
+      },
+      {
+        "step": "step_2_collateral_and_borrow",
+        "action": "borrow_500_with_ipfs_cid",
+        "tx_hash": "0x743a802846e94a0b82c47fbd82ed0bd214b5627e63592de88a9c6be806f3d559",
+        "block_number": 19,
+        "gas_used": 344868,
+        "status": 1
+      },
+      {
+        "step": "step_3_time_travel_and_repay",
+        "action": "approve_myusdt_repay_borrower_a",
+        "tx_hash": "0xcd6b50d646179d823fe9d04f111d09c46f87270131b073777e22c3e7c31f37c0",
+        "block_number": 21,
+        "gas_used": 46430,
+        "status": 1
+      },
+      {
+        "step": "step_3_time_travel_and_repay",
+        "action": "repay_full_principal_and_interest",
+        "tx_hash": "0x6ed04edddfd31f278a6b66d3f9c16f9cc39b5e7595719c187c0fc885265290bc",
+        "block_number": 22,
+        "gas_used": 220551,
+        "status": 1
+      },
+      {
+        "step": "step_4_lender_withdraw",
+        "action": "withdrawLender_principal_and_interest",
+        "tx_hash": "0x8c9b7815e0b987f4c3d57d948f92471b3a033e5bc5ba0fe419fa548f27c5f379",
+        "block_number": 23,
+        "gas_used": 129917,
+        "status": 1
+      },
+      {
+        "step": "extended_nft_transfer",
+        "action": "approve_myusdt_lender_a_pos2",
+        "tx_hash": "0xc97ec3e0b4722e058c4049871a0d1835c98d241395352d482a047311bc33aad9",
+        "block_number": 24,
+        "gas_used": 46406,
+        "status": 1
+      },
+      {
+        "step": "extended_nft_transfer",
+        "action": "depositLender_pos2_1000",
+        "tx_hash": "0x3102bfeff43d6910c70702e8dc9b740c967fada336e75897509dedf9cde97e12",
+        "block_number": 25,
+        "gas_used": 281751,
+        "status": 1
+      },
+      {
+        "step": "extended_nft_transfer",
+        "action": "transfer_lending_position_nft_a_to_b",
+        "tx_hash": "0x18273604b0762bd320dedb827bf346344167bd0a51ee93acb0f36eb9d4979950",
+        "block_number": 26,
+        "gas_used": 57902,
+        "status": 1
+      },
+      {
+        "step": "extended_nft_transfer",
+        "action": "lender_b_withdraws_transferred_position",
+        "tx_hash": "0xbfff8316e4437b5319ffbce5b563adeb1f055f1e09b9fb069d7357f45601f3a3",
+        "block_number": 27,
+        "gas_used": 111547,
+        "status": 1
+      },
+      {
+        "step": "extended_liquidation",
+        "action": "approve_lender_b_pos3",
+        "tx_hash": "0xa4e89cae3aa8f41658ca751bbf6f270b93ffcef99325ae94ce1c91dea81d9359",
+        "block_number": 28,
+        "gas_used": 46406,
+        "status": 1
+      },
+      {
+        "step": "extended_liquidation",
+        "action": "depositLender_pos3_1000",
+        "tx_hash": "0xb26a186f32287328820cde60258739db08dd0433f1337a0a1db7e015e2ca9b55",
+        "block_number": 29,
+        "gas_used": 276951,
+        "status": 1
+      },
+      {
+        "step": "extended_liquidation",
+        "action": "faucet_liquidator_1000",
+        "tx_hash": "0x0df74b14840c2eea49371581b089b42163024dfd7e5dd866a753e8278f5bf5a5",
+        "block_number": 30,
+        "gas_used": 53281,
+        "status": 1
+      },
+      {
+        "step": "extended_liquidation",
+        "action": "mint_collateral_nft_2_for_borrower_b",
+        "tx_hash": "0xc660ade7c86096c8107f6eb550ef50bc944c6dd365265c1ceacec6357fa2e1c6",
+        "block_number": 31,
+        "gas_used": 173514,
+        "status": 1
+      },
+      {
+        "step": "extended_liquidation",
+        "action": "approve_collateral_nft_2",
+        "tx_hash": "0x9d3e62938ea0c2d2a8d0563678c69413b9f15073de80c394e93743af21235142",
+        "block_number": 32,
+        "gas_used": 48691,
+        "status": 1
+      },
+      {
+        "step": "extended_liquidation",
+        "action": "depositCollateral_nft_2_borrower_b",
+        "tx_hash": "0x5ed39fbc4bdfcb422524a223ced2b350fffb0267ceb50ec54f83e9d8f97a3796",
+        "block_number": 33,
+        "gas_used": 412239,
+        "status": 1
+      },
+      {
+        "step": "extended_liquidation",
+        "action": "borrow_500_borrower_b",
+        "tx_hash": "0x78b4eb8b4d26284844486c1cdbf6eb081c44f1e163d9c7948d1bd7620d6fe63d",
+        "block_number": 34,
+        "gas_used": 362007,
+        "status": 1
+      },
+      {
+        "step": "extended_liquidation",
+        "action": "oracle_price_drop_40_percent",
+        "tx_hash": "0x9555c25dd29eb326d88553081b8f7faeb70b0cfa72bdbf02445a58d584d4fec0",
+        "block_number": 35,
+        "gas_used": 35221,
+        "status": 1
+      },
+      {
+        "step": "extended_liquidation",
+        "action": "approve_myusdt_liquidator",
+        "tx_hash": "0xadd323ef6a3a72f726c6acc19071e56d0a3940f4e6815a32eeb913e69604cb36",
+        "block_number": 36,
+        "gas_used": 46430,
+        "status": 1
+      },
+      {
+        "step": "extended_liquidation",
+        "action": "liquidate_borrower_b",
+        "tx_hash": "0xf14c0f27edb5e1f2aee458177d644be7e5cb99dc60dc51f0c86e51f14617eb2a",
+        "block_number": 37,
+        "gas_used": 229158,
+        "status": 1
+      },
+      {
+        "step": "extended_liquidation",
+        "action": "lender_b_withdraws_recovered_pool_liquidity",
+        "tx_hash": "0x0576d39069c76079e2c7601dd01ac9c96b70cc0b0eee4daccc6839115a8a0a40",
+        "block_number": 38,
+        "gas_used": 129917,
+        "status": 1
+      }
+    ]
+  },
+  "sepolia_evidence": {
+    "environment": "SEPOLIA_TESTNET_EVIDENCE",
+    "available": true,
+    "chain_id": 11155111,
+    "explorer_url": "https://sepolia.etherscan.io",
+    "deployed_at": "2026-11-27T16:46:48+00:00",
+    "deployer": "0x3bEda0f07bf14749B907707b6D48135f2B1a73E7",
+    "all_7_contracts_deployed": true,
+    "contracts": {
+      "MyUSDT": {
+        "address": "0xAaB07940F52BB7C105D17681f896E648b8A39881",
+        "tx_hash": "0x9f44c3e3b087ce4c77305efdfcdc7f786ab1f6d0d97f335cb5f1f5cd82f0ec8e",
+        "block_number": 12224514,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x9f44c3e3b087ce4c77305efdfcdc7f786ab1f6d0d97f335cb5f1f5cd82f0ec8e",
+        "status": "DEPLOYED"
+      },
+      "CollateralNFT": {
+        "address": "0x19D6c92fd592f5B077189D4300a8737532506500",
+        "tx_hash": "0xa1343649a5ecfca3647a3a6cc9f291d1de0ee67c1b382e7c9ea4da8e3654fc3c",
+        "block_number": 12224515,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xa1343649a5ecfca3647a3a6cc9f291d1de0ee67c1b382e7c9ea4da8e3654fc3c",
+        "status": "DEPLOYED"
+      },
+      "CollateralReceiptNFT": {
+        "address": "0x37daF2FA967b3A72024Ad7ED0BBCe889ab63f858",
+        "tx_hash": "0xf3621c54c7fff81621fe1a01a767caca0734fe8134375e570add4039ed921940",
+        "block_number": 12224516,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xf3621c54c7fff81621fe1a01a767caca0734fe8134375e570add4039ed921940",
+        "status": "BOUND_TO_POOL"
+      },
+      "DebtToken": {
+        "address": "0x5893DE5fe88057dBdE28672C9d85Dcf2FdAaBc92",
+        "tx_hash": "0x711a426c32af6ac9dbc02dd7787766d882e1510ee2ddc10bd57c8241f9e64768",
+        "block_number": 12224517,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x711a426c32af6ac9dbc02dd7787766d882e1510ee2ddc10bd57c8241f9e64768",
+        "status": "BOUND_TO_POOL"
+      },
+      "LendingPositionNFT": {
+        "address": "0x288bD02c150b2eEC0FCB82331791AB2dcC37C79F",
+        "tx_hash": "0xa7247f8f3dea94dc3f5e3b66f5bbd893b81fd4f409d287af627bc0b6a83d87a4",
+        "block_number": 12224518,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xa7247f8f3dea94dc3f5e3b66f5bbd893b81fd4f409d287af627bc0b6a83d87a4",
+        "status": "BOUND_TO_POOL"
+      },
+      "LendingPool": {
+        "address": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+        "tx_hash": "0x59dcb57103917c5357ccb7910dd8e0f34f5d4ab6e0232ecad00128306987dd19",
+        "block_number": 12224519,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x59dcb57103917c5357ccb7910dd8e0f34f5d4ab6e0232ecad00128306987dd19",
+        "status": "DEPLOYED_AND_BOUND"
+      },
+      "PriceOracle": {
+        "address": "0x85cdeb0BA90C69006D61f13F131BC03f16Da484a",
+        "tx_hash": "0x8a4fb3fc4f38d8e178a6a727f73af188391410cd9b93d5dc106aa2acd28dfb4f",
+        "block_number": 12224540,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x8a4fb3fc4f38d8e178a6a727f73af188391410cd9b93d5dc106aa2acd28dfb4f",
+        "status": "DEPLOYED_AND_BOUND"
+      }
+    },
+    "core_smoke_transactions": {
+      "depositLender": {
+        "tx_hash": "0xca79806161e128a215c9a323e9d8f647cfa2b863e12c7010d156493ddbee6474",
+        "block_number": 12224588,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xca79806161e128a215c9a323e9d8f647cfa2b863e12c7010d156493ddbee6474",
+        "status": 1
+      },
+      "depositCollateral": {
+        "tx_hash": "0xe4c9bb82a72c2cf01290edf03eb8c9c8ffb9427a9556e782af07b1689d1f5196",
+        "block_number": 12224591,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xe4c9bb82a72c2cf01290edf03eb8c9c8ffb9427a9556e782af07b1689d1f5196",
+        "status": 1
+      },
+      "borrow": {
+        "tx_hash": "0xae4834106c6911370355a9018bdb78fc40bac5adc320c3a7d0ff80abef72bf8f",
+        "block_number": 12224611,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xae4834106c6911370355a9018bdb78fc40bac5adc320c3a7d0ff80abef72bf8f",
+        "status": 1
+      },
+      "repay": {
+        "tx_hash": "0x7b01aff9caae11dedcd9908ee60e713c477b21047cc5b0741a9370cec588157d",
+        "block_number": 12224613,
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x7b01aff9caae11dedcd9908ee60e713c477b21047cc5b0741a9370cec588157d",
+        "status": 1
+      }
+    },
+    "all_4_core_smoke_txs_succeeded": true,
+    "smoke_test_verified_state": {
+      "poolTotalSuppliedWad": "500000000000000000000",
+      "borrowerTotalDebtWad": "0"
+    },
+    "etherscan_screenshots": [
+      "sepolia_01_lending_pool_contract.png",
+      "sepolia_02_price_oracle_contract.png",
+      "sepolia_03_deployer_all_7_contracts.png",
+      "sepolia_04_tx_deposit_lender.png",
+      "sepolia_05_tx_deposit_collateral_nft.png",
+      "sepolia_06_tx_borrow.png",
+      "sepolia_07_tx_repay.png"
+    ],
+    "live_rpc_read_verification": {
+      "rpc_host": "https://ethereum-sepolia-rpc.publicnode.com",
+      "connected": true,
+      "chain_id": 11155111,
+      "chain_id_matches": true,
+      "latest_block": 12234983,
+      "all_7_contracts_have_bytecode": true,
+      "bytecode_checks": {
+        "MyUSDT": true,
+        "CollateralNFT": true,
+        "CollateralReceiptNFT": true,
+        "DebtToken": true,
+        "LendingPositionNFT": true,
+        "LendingPool": true,
+        "PriceOracle": true
+      },
+      "all_4_core_smoke_receipts_verified": true,
+      "smoke_receipt_checks": {
+        "depositLender": {
+          "tx_hash": "0xca79806161e128a215c9a323e9d8f647cfa2b863e12c7010d156493ddbee6474",
+          "status": 1,
+          "block_number": 12224588,
+          "gas_used": 1109031,
+          "to": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+          "logs_count": 5,
+          "verified_via_rpc_host": "https://1rpc.io"
+        },
+        "depositCollateral": {
+          "tx_hash": "0xe4c9bb82a72c2cf01290edf03eb8c9c8ffb9427a9556e782af07b1689d1f5196",
+          "status": 1,
+          "block_number": 12224591,
+          "gas_used": 1668587,
+          "to": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+          "logs_count": 4,
+          "verified_via_rpc_host": "https://1rpc.io"
+        },
+        "borrow": {
+          "tx_hash": "0xae4834106c6911370355a9018bdb78fc40bac5adc320c3a7d0ff80abef72bf8f",
+          "status": 1,
+          "block_number": 12224611,
+          "gas_used": 1049647,
+          "to": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+          "logs_count": 5,
+          "verified_via_rpc_host": "https://1rpc.io"
+        },
+        "repay": {
+          "tx_hash": "0x7b01aff9caae11dedcd9908ee60e713c477b21047cc5b0741a9370cec588157d",
+          "status": 1,
+          "block_number": 12224613,
+          "gas_used": 432537,
+          "to": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+          "logs_count": 9,
+          "verified_via_rpc_host": "https://1rpc.io"
+        }
+      },
+      "live_pool_total_supplied_wad": "500000000000000000000",
+      "live_pool_total_borrowed_wad": "0",
+      "live_pool_available_liquidity_wad": "500000005327245053200"
+    }
+  }
+}

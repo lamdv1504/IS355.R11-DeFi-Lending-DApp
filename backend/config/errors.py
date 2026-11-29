@@ -289,6 +289,14 @@ CONTRACT_ERROR_CATALOG: Tuple[ContractErrorSpec, ...] = (
         formatter_vi=_fmt_erc20_allowance,
     ),
     ContractErrorSpec(
+        code="UnauthorizedPool",
+        signature="UnauthorizedPool(address)",
+        arg_types=("address",),
+        arg_names=("caller",),
+        http_status=403,
+        default_message_vi="Thao tác chỉ được phép gọi nội bộ từ hợp đồng LendingPool đã liên kết.",
+    ),
+    ContractErrorSpec(
         code="OnlyLendingPool",
         signature="OnlyLendingPool(address,address)",
         arg_types=("address", "address"),
@@ -303,6 +311,14 @@ CONTRACT_ERROR_CATALOG: Tuple[ContractErrorSpec, ...] = (
         arg_names=(),
         http_status=403,
         default_message_vi="Biên nhận thế chấp CollateralReceiptNFT là tài sản gắn ví (soulbound), không thể chuyển nhượng.",
+    ),
+    ContractErrorSpec(
+        code="DebtNonTransferable",
+        signature="DebtNonTransferable()",
+        arg_types=(),
+        arg_names=(),
+        http_status=403,
+        default_message_vi="DebtToken đại diện nghĩa vụ nợ cá nhân, không thể chuyển nhượng sang ví khác.",
     ),
     ContractErrorSpec(
         code="DebtTokenNonTransferable",

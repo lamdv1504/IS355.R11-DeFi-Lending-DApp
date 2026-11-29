@@ -178,6 +178,9 @@ def transact(
         },
         f"Build {function_name}",
     )
+    if "gas" in transaction:
+        estimated_gas = int(transaction["gas"])
+        transaction["gas"] = max(estimated_gas + 60_000, (estimated_gas * 125) // 100)
     return _wait_receipt(w3, _sign_and_send(w3, account, transaction))
 
 
