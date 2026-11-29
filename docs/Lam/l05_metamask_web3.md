@@ -10,14 +10,85 @@ L05 nối các màn hình hiện có với ví/API. Kịch bản E2E đầy đ�
 
 ## Chạy và cấu hình
 
-1. Chuẩn bị RPC/deployment theo [bàn giao Q06](../Quan/q06_deploy_and_sepolia_handoff.md), dùng đúng manifest với chain đang chạy. Local: Hardhat 31337, RPC `http://127.0.0.1:8545`; Sepolia: 11155111. Nếu khởi động lại/reset local chain, cần triển khai và đồng bộ registry lại theo Q06.
-2. Cấu hình backend theo [Q05](../Quan/q05_fastapi_rbac_handoff.md): `AUTH_TOKEN_SECRET` đủ dài, `AUTH_DOMAIN=localhost`, `DOCUMENT_AES_KEY_HEX`, IPFS, RPC và CORS cho origin frontend. Admin/Lender do cấu hình backend quyết định.
-3. Khởi động backend theo [README API](../../backend/api/README.md).
-4. Trong `frontend`, chạy `npm ci`, `npm run dev`; mở `http://localhost:3000`. Khi dùng preview, thêm `http://127.0.0.1:3000` vào CORS nếu cấu hình chưa có.
-5. API mặc định `http://127.0.0.1:8000`. Có thể đặt `NEXT_PUBLIC_API_BASE_URL` khi build hoặc đổi bằng nút cài đặt API. Origin từ xa phải dùng HTTPS; đổi API sẽ xóa phiên.
-6. Dùng MetaMask có ETH thử nghiệm để trả gas. Kết nối và chọn mạng ở thanh trên. Với local chưa có trong MetaMask, ứng dụng đề nghị thêm chain 31337; Sepolia dùng cấu hình mạng có sẵn của ví.
+Local dùng Hardhat chain `31337`, RPC `http://127.0.0.1:8545`; Sepolia dùng chain `11155111`. Mỗi node local có trạng thái riêng. File manifest trong Git mô tả một lần triển khai; máy mới cần deploy vào node của chính máy đó.
 
-Không cần Ganache GUI cho cấu hình Hardhat này. Frontend không nhận khóa riêng/seed phrase; mọi giao dịch do MetaMask ký.
+### Thiết lập lần đầu trên Windows
+
+Yêu cầu Node.js 22.18+ và Python 3.10+. Các lệnh dưới đây chạy ở thư mục gốc repo, sau khi lấy nhánh có L05.
+
+1. Cài dependency gốc và môi trường Python:
+
+   ```powershell
+   npm ci --include=dev
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   ```
+
+2. Tạo cấu hình nếu máy chưa có `.env`:
+
+   ```powershell
+   if (!(Test-Path .env)) { Copy-Item .env.example .env }
+   ```
+
+   Sinh hai giá trị ngẫu nhiên trên máy đó:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -c "import secrets; print('AUTH_TOKEN_SECRET='+secrets.token_urlsafe(48)); print('DOCUMENT_AES_KEY_HEX='+secrets.token_hex(32))"
+   ```
+
+   Thay hai dòng tương ứng trong `.env` bằng kết quả. `AUTH_TOKEN_SECRET` cần ít nhất 32 byte; `DOCUMENT_AES_KEY_HEX` là 64 ký tự hex, tương đương khóa AES 32 byte. Giữ các khóa đã có khi tiếp tục dùng dữ liệu hồ sơ hiện tại; thay khóa AES sẽ làm hồ sơ mã hóa bằng khóa cũ không giải mã được.
+
+3. Kiểm tra các giá trị dùng cho phiên local:
+
+   | Biến | Giá trị |
+   | --- | --- |
+   | `ACTIVE_NETWORK` | `local` |
+   | `LOCAL_RPC_URL` | `http://127.0.0.1:8545` |
+   | `LOCAL_CHAIN_ID` | `31337` |
+   | `AUTH_DOMAIN` | `localhost` |
+   | `CORS_ORIGINS` | Có `http://localhost:3000` và `http://127.0.0.1:3000` |
+   | `IPFS_PROVIDER` | `local_fallback` |
+
+   Để thử chức năng Admin/Lender, đặt địa chỉ ví tương ứng trong `ADMIN_WALLETS` và `LENDER_WALLETS`. Với bộ ví Hardhat mặc định: Admin là Account #0 (`0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266`); Lender A là Account #1 (`0x70997970C51812dc3A010C7d01b50e0d17dc79C8`), Lender B là Account #3 (`0x90F79bf6EB2c4f870365E785982E1f101E93b906`). Ví còn lại nhận vai trò Borrower theo Q05. Các địa chỉ ví test công khai này chỉ dùng cho local; cấu hình Sepolia cần ví test riêng theo [Q01](../Quan/q01_environment_and_metamask_guide.md).
+
+4. Khi bắt đầu một phiên local mới và các cổng 8545/8000/3000 đang trống, chạy:
+
+   ```powershell
+   .\scripts\start_all.bat
+   ```
+
+   Script bật Hardhat, deploy/bind 7 contract, seed MyUSDT/NFT/thanh khoản, tạo Audit Logs rồi chạy FastAPI và Next.js. Nó ưu tiên Python trong `.venv` và cài dependency frontend nếu thư mục `frontend/node_modules` chưa có. Giữ các terminal dịch vụ mở trong suốt phiên demo.
+
+   Script deploy bộ contract mới mỗi lần chạy. Sau khi tắt và bật lại node Hardhat, cần deploy/seed lại và khởi động lại backend để đọc registry của phiên mới. Trình tự chi tiết: [Q06](../Quan/q06_deploy_and_sepolia_handoff.md).
+
+5. Mở `http://127.0.0.1:3000`; kiểm tra backend tại `http://127.0.0.1:8000/docs`.
+
+   API mặc định là `http://127.0.0.1:8000`. Có thể đặt `NEXT_PUBLIC_API_BASE_URL` khi build hoặc đổi bằng nút cài đặt API; origin từ xa phải dùng HTTPS. Khởi động lại backend sau khi thay `.env`.
+
+### MetaMask và các thao tác cần ký
+
+Cài MetaMask trên trình duyệt dùng để mở DApp. Thêm mạng Hardhat Local với RPC `http://127.0.0.1:8545`, chain ID `31337`, ký hiệu `ETH`; import tài khoản test từ node đang chạy. Với MetaMask dùng mạng theo từng website, chọn Hardhat Local cho kết nối của DApp. Sau đó bấm **Kết nối MetaMask → Ký xác thực**. Phiên chỉ giữ trong bộ nhớ; F5 cần ký xác thực lại.
+
+Các bước approve và thao tác chính cần được chuẩn bị/ký riêng:
+
+- Gửi vốn: approve MyUSDT → chờ xác nhận → chọn lại Gửi, xem trước và ký gửi vốn. Chỉ sau giao dịch gửi thành công mới có NFT vị thế và vốn gốc trong Pool.
+- Thế chấp NFT: approve NFT → chờ xác nhận → chọn lại Thế chấp/NFT, xem trước và ký khóa tài sản. Khi vị thế thế chấp được đọc lại mới có hạn mức vay.
+- Vay: nhập số tiền và mô tả tài sản → tạo PDF/CID → xem trước → ký borrow → backend đối chiếu receipt/CID.
+- Lãi gửi phụ thuộc vốn được vay. Khi `total_borrowed=0`, Supply APR/APY bằng 0; tua thời gian khi chưa có khoản vay cũng không tạo lãi gửi.
+
+### Chẩn đoán thiết lập
+
+| Hiện tượng | Kiểm tra và xử lý |
+| --- | --- |
+| `'hardhat' is not recognized` | Chạy `npm ci --include=dev` tại gốc repo; thư viện của frontend không thay thế dependency gốc. |
+| API 503 báo contract có địa chỉ nhưng không có bytecode | Node mới hoặc đã reset. Chạy deploy/seed theo Q06 vào node local đang hoạt động rồi nạp lại backend/registry. |
+| API 503 báo `AUTH_TOKEN_SECRET` chưa đủ dài | Điền secret hợp lệ trong `.env`, khởi động lại backend và ký xác thực lại. |
+| Nút giao dịch bị khóa | Kiểm tra phiên đã xác thực, mạng ví và điều kiện vị thế. Vay cần tài sản đã khóa, không chỉ approve. |
+| Có ETH test nhưng MetaMask hiện giá trị USD bằng 0 | Kiểm tra số dư token/ETH trên mạng local và dữ liệu DApp; không dùng giá USD của MetaMask để xác nhận vị thế cho vay. |
+
+`.env`, kho IPFS local và các index hồ sơ trong `backend/data` là dữ liệu vận hành trên từng máy. Git bỏ qua `agreement_index.json` và `credit_audit_ipfs_index.json`; giữ chúng cùng khóa AES khi cần tiếp tục truy xuất hồ sơ của phiên đó. Máy mới chạy script để sinh dữ liệu local của riêng mình.
+
+Không cần Ganache GUI cho cấu hình Hardhat này. Frontend không nhận khóa riêng/seed phrase; mọi giao dịch người dùng do MetaMask ký.
 
 ## Luồng thao tác
 
