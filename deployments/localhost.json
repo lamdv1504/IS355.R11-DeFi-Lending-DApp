@@ -2,7 +2,7 @@
   "network": "localhost",
   "chainId": 31337,
   "explorerUrl": "http://127.0.0.1:8545",
-  "deployedAt": "2026-11-28T07:42:09.920650+00:00",
+  "deployedAt": "2026-11-29T05:03:39.121236+00:00",
   "contracts": {
     "MyUSDT": {
       "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
@@ -193,46 +193,46 @@
     },
     "initialLiquidityWad": "1000000000000000000000",
     "initialLiquidityTxHash": "0xd07e75862be3244b23d207a0d94e563f95b2b07cdc552e6c0b419571f037d6f5",
-    "seededAt": "2026-11-28T07:42:10.605865+00:00"
+    "seededAt": "2026-11-29T05:03:40.074497+00:00"
   },
   "auditLogs": {
     "json": {
-      "cid": "bafkreiebh4wwlc4owodhuhgx7p5tt7jhe57ptwmawicqtanvhe27wg57nq",
-      "gateway_url": "http://127.0.0.1:8088/ipfs/bafkreiebh4wwlc4owodhuhgx7p5tt7jhe57ptwmawicqtanvhe27wg57nq",
-      "provider_used": "kubo",
-      "sha256": "813f2d658b8eb3867a1cd7fbfb39fd27277ef9d980b2050981b53935fb1bbf6c",
+      "cid": "bafkreiguz6z3dcbzrdzazoua3zvonmp5btt2j3jfjjb4v2dvlct4ro2b24",
+      "gateway_url": "http://127.0.0.1:8080/ipfs/bafkreiguz6z3dcbzrdzazoua3zvonmp5btt2j3jfjjb4v2dvlct4ro2b24",
+      "provider_used": "local_store",
+      "sha256": "d4cfb3b1883988f20cba80de6ae6b1fd0ce7a4ed254a43cae87558a7c8bb41d7",
       "acl_metadata": {
-        "cid": "bafkreiebh4wwlc4owodhuhgx7p5tt7jhe57ptwmawicqtanvhe27wg57nq",
+        "cid": "bafkreiguz6z3dcbzrdzazoua3zvonmp5btt2j3jfjjb4v2dvlct4ro2b24",
         "document_type": "AUDIT_LOGS",
         "visibility": "PUBLIC",
         "owner_wallet": null,
         "encrypted": false,
         "content_type": "application/json",
         "filename": "audit_logs.json",
-        "plaintext_sha256": "813f2d658b8eb3867a1cd7fbfb39fd27277ef9d980b2050981b53935fb1bbf6c",
+        "plaintext_sha256": "d4cfb3b1883988f20cba80de6ae6b1fd0ce7a4ed254a43cae87558a7c8bb41d7",
         "ciphertext_sha256": null,
         "key_id": null
       }
     },
     "csv": {
-      "cid": "bafkreiaqrsumm3rffawbca5kckl4y5nz7v6my4bz2rk7vy5auqvusyqywy",
-      "gateway_url": "http://127.0.0.1:8088/ipfs/bafkreiaqrsumm3rffawbca5kckl4y5nz7v6my4bz2rk7vy5auqvusyqywy",
-      "provider_used": "kubo",
-      "sha256": "108ca8c66e25282c1103aa1297cc75b9fd7ccc7039d455fae3a0a42b496218b6",
+      "cid": "bafkreibf5nrjdvw6dsxafstlsewwnzfqlmx7r2n6nx7vnezg5mlfk4l7dq",
+      "gateway_url": "http://127.0.0.1:8080/ipfs/bafkreibf5nrjdvw6dsxafstlsewwnzfqlmx7r2n6nx7vnezg5mlfk4l7dq",
+      "provider_used": "local_store",
+      "sha256": "25eb6291d6de1cae02ca6b912d66e4b05b2ff8e9be6dff569326eb1655717f1c",
       "acl_metadata": {
-        "cid": "bafkreiaqrsumm3rffawbca5kckl4y5nz7v6my4bz2rk7vy5auqvusyqywy",
+        "cid": "bafkreibf5nrjdvw6dsxafstlsewwnzfqlmx7r2n6nx7vnezg5mlfk4l7dq",
         "document_type": "AUDIT_LOGS",
         "visibility": "PUBLIC",
         "owner_wallet": null,
         "encrypted": false,
         "content_type": "text/csv",
         "filename": "audit_logs.csv",
-        "plaintext_sha256": "108ca8c66e25282c1103aa1297cc75b9fd7ccc7039d455fae3a0a42b496218b6",
+        "plaintext_sha256": "25eb6291d6de1cae02ca6b912d66e4b05b2ff8e9be6dff569326eb1655717f1c",
         "ciphertext_sha256": null,
         "key_id": null
       }
     },
-    "providerUsed": "kubo",
+    "providerUsed": "local_store",
     "simulatedPeriods": [
       "2026-06",
       "2026-07",
