@@ -42,6 +42,7 @@ def create_app() -> FastAPI:
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
+        expose_headers=["X-Content-SHA256", "Content-Disposition"],
     )
     application.include_router(auth.router)
     application.include_router(pool.router)

@@ -36,7 +36,7 @@ Gate kết thúc đủ 3 vòng trên bản kiểm tra với 50 mục còn mở. 
 
 Đã build lại và chụp lại để xác nhận tại 390px và 320px. Không reset hoặc chạy thêm vòng Gate sau giới hạn, nên **kết quả Gate là của bản trước các chỉnh hiển thị nhỏ này**, không phải chứng nhận PASS của bản giao diện sau cùng. Các ảnh minh chứng lưu phản ánh phần hiển thị đã sửa.
 
-`SKILL.md` cai cuc bo theo [skills-lock.json](../../frontend/skills-lock.json) khớp hash bản plugin đã đọc tại `C:/Users/ASUS/.codex/plugins/cache/taste-skill/taste-skill/2.5.1/skills/taste-skill/SKILL.md`. Skill đặt giới hạn “three rounds at most”; `references/gate.md` cua skill cai cuc bo yêu cầu báo các mục còn mở khi hết vòng. Không sửa checker hoặc ẩn trang khỏi công cụ.
+`SKILL.md` cài cục bộ theo [skills-lock.json](../../frontend/skills-lock.json) khớp hash bản `taste-skill` `v2.5.1` (`SKILL.md`). Skill đặt giới hạn “three rounds at most”; `references/gate.md` của skill cài cục bộ yêu cầu báo các mục còn mở khi hết vòng. Không sửa checker hoặc ẩn trang khỏi công cụ.
 
 Phần lớn mục còn mở yêu cầu hero/section một màn hình, nhịp trang giới thiệu, vị trí cột hoặc số liệu nhỏ hơn tiêu đề. Đó không phải bố cục thao tác hai cột của L03. Đồng hồ và các KPI là số liệu nghiệp vụ; không thêm cảnh quảng cáo hoặc khoảng trống toàn màn hình để đổi kết quả.
 

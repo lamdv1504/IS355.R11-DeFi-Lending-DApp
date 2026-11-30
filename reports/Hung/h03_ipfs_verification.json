@@ -18,7 +18,7 @@
     },
     "local_fallback_store": {
       "enabled": true,
-      "path": "C:\\Users\\ASUS\\Documents\\GitHub\\IS355.R11-DeFi-Lending-DApp\\ipfs_storage\\local_repo",
+      "path": "ipfs_storage/local_repo",
       "pinned_count": 0
     }
   },

@@ -67,7 +67,7 @@ Analytics còn một vấn đề budget JS, được ghi FAIL tại hai viewport
 
 ## Taste và các mục còn mở
 
-Dùng [SKILL.md đã đọc](C:/Users/ASUS/.codex/plugins/cache/taste-skill/taste-skill/2.5.1/skills/taste-skill/SKILL.md), tái lập nguồn theo [skills-lock.json](../../frontend/skills-lock.json). Gate đã chạy đúng 3 vòng; không reset vòng, sửa checker hoặc giấu nội dung. Quy định tại `references/gate.md`: “At the last round the gate says once ‘rounds used up’: stop fixing, put the open FAILs in the report, finish.”
+Dùng `taste-skill` phiên bản `2.5.1` (`SKILL.md`), tái lập nguồn theo [skills-lock.json](../../frontend/skills-lock.json). Gate đã chạy đúng 3 vòng; không reset vòng, sửa checker hoặc giấu nội dung. Quy định tại `references/gate.md`: “At the last round the gate says once ‘rounds used up’: stop fixing, put the open FAILs in the report, finish.”
 
 Kết quả cuối: **GATE: OPEN 24 (rounds used up)**. Báo cáo giữ nguyên các phát hiện còn mở; không tuyên bố đạt toàn bộ Taste.
 

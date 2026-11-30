@@ -69,6 +69,7 @@ def build_monthly_rate_entries(
             "InterestRateUpdated",
             from_block=from_block,
             to_block=to_block,
+            web3_service=web3_service,
         )
         events_by_month: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for event in rate_events:
@@ -210,6 +211,7 @@ class CreditAndAuditIPFSService:
                 from_block=from_block,
                 to_block=to_block,
                 filters={"borrower": borrower},
+                web3_service=self.web3_service,
             )
 
         borrowed_events = events["LoanBorrowed"]
@@ -482,15 +484,25 @@ class CreditAndAuditIPFSService:
         from_block: int,
         to_block: int | str,
         filters: Mapping[str, Any] | None = None,
+        web3_service: Web3Service | None = None,
     ) -> list[dict[str, Any]]:
         if from_block < 0:
             raise ValueError("from_block must be non-negative.")
         event = getattr(pool.events, event_name)()
-        logs = event.get_logs(
-            from_block=from_block,
-            to_block=to_block,
-            argument_filters=dict(filters or {}),
-        )
+        fetcher = getattr(web3_service, "fetch_event_logs", None)
+        if callable(fetcher):
+            logs = fetcher(
+                event,
+                from_block=from_block,
+                to_block=to_block,
+                argument_filters=dict(filters or {}),
+            )
+        else:
+            logs = event.get_logs(
+                from_block=from_block,
+                to_block=to_block,
+                argument_filters=dict(filters or {}),
+            )
         return [cls._normalize_event_log(log) for log in logs]
 
     @staticmethod

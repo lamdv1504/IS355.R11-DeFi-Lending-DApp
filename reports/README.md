@@ -12,3 +12,4 @@ Lưu báo cáo, kết quả kiểm thử và minh chứng trong thư mục của
 ## Báo cáo tổng hợp cấp dự án
 
 - [Benchmark Phí Gas, Hiệu năng IPFS, Tài chính Toàn diện (Unbanked) & Đối chiếu Rubric 50 điểm (H04)](financial_inclusion_and_benchmark.md)
+- [Checklist Kiểm thử Bảo mật, Xử lý Ngoại lệ, IPFS Offline Fallback & Diễn tập Demo 3 Vòng (Q07)](security_and_demo_checklist.md) ([kết quả JSON](Quan/q07_verification_results.json))

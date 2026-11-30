@@ -1,0 +1,87 @@
+{
+  "task": "H04",
+  "scope": "REAL_CHROME_UI_CID_RETRIEVE_AND_LIVE_DASHBOARD_BENCHMARK",
+  "generated_at_utc": "2026-11-30T02:31:27Z",
+  "environment": {
+    "blockchain": "Hardhat local node (Chain ID 31337, ephemeral)",
+    "backend": "FastAPI Uvicorn (http://127.0.0.1:8000)",
+    "frontend": "Next.js static export frontend/out (http://127.0.0.1:3000)",
+    "ipfs_provider": "local_store (CIDv1 raw-leaves + AES-256-GCM)",
+    "browser_product": "Chrome/158.0.8127.38",
+    "viewport": "1440x900",
+    "measured_iterations_per_case": 5,
+    "warmup_iterations_per_case": 1
+  },
+  "documents_tested": {
+    "audit_logs_cid": "bafkreihtth2u4hltgsa3hjatmxeg5bi4rev3so4zv4l2xivi76wekufu7m",
+    "loan_agreement_pdf_cid": "bafkreihj4m234ynq7yy5w24zgu2yxqzjcb2jj5igfgy24otqixjvjecp6y",
+    "loan_agreement_pdf_bytes": 86064
+  },
+  "live_dashboard_check": {
+    "url": "http://127.0.0.1:3000/",
+    "broken_requests_count": 0,
+    "console_errors_count": 0,
+    "pool_loaded": true,
+    "broken_requests": []
+  },
+  "ui_cid_retrieve_benchmarks": {
+    "audit_logs_public_guest_200": {
+      "iterations": 5,
+      "min_ms": 2042.7,
+      "avg_ms": 2053.92,
+      "median_ms": 2057.4,
+      "p95_ms": 2068.2,
+      "max_ms": 2068.2,
+      "samples_ms": [
+        2068.2,
+        2057.4,
+        2042.7,
+        2042.9,
+        2058.4
+      ],
+      "http_expected": 200,
+      "integrity_badge": "SHA-256 bản gốc do backend xác minh",
+      "audit_rows_rendered": 6
+    },
+    "loan_agreement_pdf_owner_200": {
+      "iterations": 5,
+      "min_ms": 2061.2,
+      "avg_ms": 2077.16,
+      "median_ms": 2075.2,
+      "p95_ms": 2094.1,
+      "max_ms": 2094.1,
+      "samples_ms": [
+        2062,
+        2075.2,
+        2094.1,
+        2061.2,
+        2093.3
+      ],
+      "http_expected": 200,
+      "integrity_badge": "SHA-256 khớp tại trình duyệt",
+      "pdf_summary": "Thỏa thuận vay PDF 86.064 byte · bản rõ sau kiểm tra quyền.",
+      "download_button_clicked": true
+    },
+    "loan_agreement_pdf_unauthorized_lender_403": {
+      "iterations": 5,
+      "min_ms": 10.5,
+      "avg_ms": 20.28,
+      "median_ms": 24.9,
+      "p95_ms": 27.8,
+      "max_ms": 27.8,
+      "samples_ms": [
+        10.5,
+        27.8,
+        11.7,
+        26.5,
+        24.9
+      ],
+      "http_expected": 403,
+      "rbac_alert_text": "Không có quyền truy cập. Ví hiện tại không được phép xem hồ sơ này."
+    }
+  },
+  "api_status_counts": {
+    "200": 41,
+    "403": 6
+  }
+}

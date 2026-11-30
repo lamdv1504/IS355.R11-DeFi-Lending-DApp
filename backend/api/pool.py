@@ -74,28 +74,37 @@ def read_lending_positions(
     scan_from_block = resolve_contract_from_block(service, "LendingPool", from_block)
     block_number, as_of_timestamp = _block_snapshot(service, {})
     pool = service.get_contract("LendingPool")
-    logs = pool.events.LenderDeposited().get_logs(
-        from_block=scan_from_block,
-        to_block="latest",
-        argument_filters={},
-    )
+    event = pool.events.LenderDeposited()
+    fetcher = getattr(service, "fetch_event_logs", None)
+    if callable(fetcher):
+        logs = fetcher(
+            event,
+            from_block=scan_from_block,
+            to_block="latest",
+            argument_filters={},
+        )
+    else:
+        logs = event.get_logs(
+            from_block=scan_from_block,
+            to_block="latest",
+            argument_filters={},
+        )
     positions: list[dict[str, Any]] = []
     seen: set[int] = set()
-    for log in logs:
-        args = log["args"]
-        position_id = int(args["positionId"])
+
+    def _collect_position(position_id: int) -> None:
         if position_id in seen:
-            continue
+            return
         seen.add(position_id)
         try:
             owner = service.get_lending_position_owner(position_id)
         except ContractLogicError:
-            continue
+            return
         if owner.lower() != wallet.lower():
-            continue
+            return
         position = service.get_lender_position(position_id)
         if not position["active"]:
-            continue
+            return
         positions.append(
             {
                 **position,
@@ -105,6 +114,32 @@ def read_lending_positions(
                 "max_withdrawable": service.get_max_withdrawable(position_id),
             }
         )
+
+    for log in logs:
+        args = log["args"]
+        _collect_position(int(args["positionId"]))
+
+    # Fallback for EIP-4444 pruned RPCs (e.g. Sepolia publicnode) where older LenderDeposited
+    # logs are unavailable: LendingPositionNFT IDs are sequential starting from 1.
+    is_local = getattr(service.network, "is_local", service.network.name == "local")
+    if not is_local:
+        try:
+            expected_balance = int(
+                service.get_contract("LendingPositionNFT").functions.balanceOf(wallet).call()
+            )
+        except Exception:
+            expected_balance = 0
+        if expected_balance > len(positions):
+            position_id = 1
+            while len(positions) < expected_balance and position_id <= 256:
+                if position_id not in seen:
+                    position = service.get_lender_position(position_id)
+                    if int(position.get("deposited_at", 0)) == 0:
+                        break
+                    _collect_position(position_id)
+                position_id += 1
+
+    positions.sort(key=lambda item: int(item["position_id"]))
     return {
         "network": service.network.name,
         "chain_id": service.chain_id,

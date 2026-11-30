@@ -68,6 +68,7 @@ class AppSettings:
     auth_session_ttl_seconds: int = 3600
     admin_wallets: Tuple[str, ...] = ()
     lender_wallets: Tuple[str, ...] = ()
+    sepolia_logs_fallback_rpc_url: str = "https://1rpc.io/sepolia"
 
     def get_network(self, network_name: str | None = None) -> NetworkSettings:
         target = (network_name or self.active_network).strip().lower()
@@ -154,6 +155,9 @@ def load_settings() -> AppSettings:
             for wallet in os.getenv("LENDER_WALLETS", "").split(",")
             if wallet.strip()
         ),
+        sepolia_logs_fallback_rpc_url=os.getenv(
+            "SEPOLIA_LOGS_FALLBACK_RPC_URL", "https://1rpc.io/sepolia"
+        ).strip(),
     )
     app_settings.validate_security_rules()
     return app_settings

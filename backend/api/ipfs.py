@@ -103,6 +103,7 @@ def create_agreement(
             context.wallet_address,
             int(body.principal_wad),
             asset_description=body.asset_description,
+            wallet_auth_signature=context.wallet_auth_signature,
         )
 
 
