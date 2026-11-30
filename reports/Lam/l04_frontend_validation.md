@@ -103,3 +103,11 @@ Voice card: tiếng Việt trực tiếp, tên hành động cụ thể, nguồn
 L05 nối MetaMask, phiên ví dùng chung, đổi account/chain/expiry và live upload/retrieve/borrow; L06 chạy kịch bản E2E browser và ảnh role 200/403. Các API balances/loan hiện là hai lần đọc riêng, chưa cam kết cùng block. Chưa xác minh live pin, gateway hoặc Sepolia trong L04.
 
 Các thay đổi L04 được bàn giao trên nhánh `feature/lam-l04-ipfs-hub`. README tổng được giữ nguyên; CSV IPFS đã bẩn từ trước chỉ khác xuống dòng, được giữ ngoài phạm vi L04.
+
+## Cập nhật khắc phục sau `L06` (Tối ưu JS `/analytics/` & làm sạch log)
+
+1. **Khắc phục hoàn toàn lỗi ngân sách JS khởi tạo của `/analytics/` (`972.1 KiB > 900 KiB`):** Đã tách 2 biểu đồ Recharts từ [`analytics-dashboard.tsx`](../../frontend/src/components/analytics-dashboard.tsx) sang [`analytics-charts.tsx`](../../frontend/src/components/analytics-charts.tsx) với `next/dynamic(..., { ssr: false })`. Kết quả đo trên bản build mới và Chrome `158.0` kèm Backend `:8000` sống ([`l06_frontend_perf_followup.json`](l06_frontend_perf_followup.json)):
+   - Gói JS khởi tạo tĩnh của `/analytics/` giảm từ **`972.1 KiB` xuống `766.6 KiB`** (`< 900 KiB` budget; ~`657 KiB` cho trình duyệt hiện đại bỏ qua `noModule` polyfill, chunk Recharts chỉ tải động khi có dữ liệu biểu đồ).
+   - Cả `/documents/` (`JS parsed = 642.6 KiB`, `CLS = 0.0000`, `FCP = 124 ms`) và `/analytics/` (`CLS = 0.0303` desktop / `0.0000` mobile, `FCP = 152 ms`) đều đạt **`broken_requests = 0`**, **`console_errors = 0`** và **`0` tràn ngang** ở cả `1440×900` và `390×844`.
+2. **Làm sạch đường dẫn cục bộ trong 6 file log thô:** Đã chuẩn hóa toàn bộ 12 chuỗi đường dẫn tuyệt đối máy phát triển trong `reports/Lam/l04/*consistency*.{json,txt}` sang đường dẫn tương đối của repo (`frontend/out/...`, `frontend/.taste-skill/...`).
+3. **Ghi chú `GATE: OPEN`:** Các mục layout còn mở của *taste-skill* giữ nguyên tính trung thực lịch sử vì bắt nguồn từ quy tắc landing page tiếp thị (không áp dụng cho workspace thao tác dữ liệu IPFS/Analytics).

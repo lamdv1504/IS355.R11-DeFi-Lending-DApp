@@ -174,8 +174,12 @@ Copy-Item .env.example .env
 # Xác minh bảo mật, IPFS Kubo --offline fallback, Sepolia read-only & diễn tập 3 vòng Q07
 .\.venv\Scripts\python.exe scripts/run_q07_verification.py
 
-# (Tùy chọn) Verify mã nguồn 7 hợp đồng Sepolia lên Etherscan sau khi điền ETHERSCAN_API_KEY vào .env
-npx hardhat run scripts/verify_sepolia_etherscan.js --network sepolia
+# Xác minh mã nguồn công khai 7 hợp đồng Sepolia (Sourcify v2 + Blockscout tự động không cần key; kèm Etherscan khi có ETHERSCAN_API_KEY)
+npm run verify:sepolia
+
+# Kiểm tra toàn vẹn 4 file mẫu tĩnh H03 (và pin công khai lên Pinata Cloud khi có PINATA_JWT trong .env mà không đổi CID)
+.\.venv\Scripts\python.exe scripts/pin_h03_samples.py --check-only
+.\.venv\Scripts\python.exe scripts/pin_h03_samples.py --provider pinata
 ```
 
 ### 7.4. Báo cáo tổng hợp, Slide & Kịch bản Demo cuối kỳ

@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useWallet } from "@/components/wallet-provider";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, RefreshCw, ShieldCheck, X } from "lucide-react";
-import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AppShell } from "@/components/app-shell";
 import { HubConnectionPanel } from "@/components/hub-connection";
 import { DemoToolbar } from "@/components/live-common";
@@ -13,11 +13,18 @@ import { BORROW_STORAGE_KEY, BORROW_WALLETS, borrowCheckpoint, collateralValue, 
 import { amountLabel } from "@/lib/wad";
 import samples from "@/data/l04-samples.json";
 
+const RatesAnalyticsChart = dynamic(
+  () => import("@/components/analytics-charts").then((m) => m.RatesAnalyticsChart),
+  { ssr: false, loading: () => <p className="hub-empty" role="status">Đang tải biểu đồ APY…</p> }
+);
+const WalletBalanceChart = dynamic(
+  () => import("@/components/analytics-charts").then((m) => m.WalletBalanceChart),
+  { ssr: false, loading: () => <p className="hub-empty" role="status">Đang tải biểu đồ số dư…</p> }
+);
+
 const SAMPLE_ROWS = auditEntries(samples.audit);
 const SAMPLE_AUDIT = samples.documents.find((d) => d.document_type === "AUDIT_LOGS")!;
 const LIVE_RATES_OPTION = "__api_rates__";
-const COLORS = ["#245bd6", "#8baddf", "#bd541d", "#52627b"];
-const tooltipStyle = { borderRadius: 8, border: "1px solid var(--line)", color: "var(--ink)", background: "white", boxShadow: "none", fontSize: 14 };
 type WalletRows = ReturnType<typeof walletChartData>;
 function demoWallet(actor: BorrowActor, now = 0, stored = true): WalletRows {
   let state = createBorrowDemo(now);
@@ -136,22 +143,14 @@ function AnalyticsDashboardContent() {
       <div className="analytics-grid">
         <section className="panel analytics-panel" aria-labelledby="rates-title"><div className="hub-section-heading"><div><p className="eyebrow">NHẬT KÝ THEO THÁNG</p><h2 id="rates-title">Biến động APY gửi & vay</h2></div><div className="hub-filters" role="group" aria-label="Số tháng hiển thị">{[3, 6, 12].map((n) => <button key={n} aria-pressed={months === n} onClick={() => setMonths(n)}>{n} tháng</button>)}</div></div>
           {connection.mode === "api" && <div className="analytics-wallet"><div className="field"><label htmlFor="audit-cid-select">Nguồn chuỗi lãi suất theo tháng</label><select id="audit-cid-select" value={auditCid} disabled={busy} onChange={(e) => { if (e.target.value === LIVE_RATES_OPTION) { void loadRatesSource(connection, "live"); return; } const item = auditDocuments.find((d) => d.cid === e.target.value); if (item) void loadRatesSource(connection, item); }}><option value={LIVE_RATES_OPTION}>API /api/analytics/rates (trực tiếp)</option>{auditDocuments.map((d) => <option key={d.cid} value={d.cid}>IPFS CID · {d.cid.slice(0, 18)}…{d.cid.slice(-6)}</option>)}</select></div><button className="button secondary" disabled={busy} onClick={() => { const current = auditDocuments.find((d) => d.cid === auditCid); void loadRatesSource(connection, current || "live"); }}><RefreshCw size={17} />Làm mới số liệu</button></div>}
-          {chartRows.length ? <div className="analytics-chart" role="img" aria-label={"Biểu đồ cột APY gửi và vay của " + chartRows.length + " tháng. Cột nhạt là dữ liệu mô phỏng; cột đậm là dữ liệu on-chain. Bảng số liệu chi tiết ở bên dưới."}>
-            <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 800, height: 320 }}><BarChart data={chartRows} margin={{ left: -18, right: 20, top: 18, bottom: 0 }} accessibilityLayer>
-              <CartesianGrid vertical={false} stroke="var(--line)" strokeDasharray="3 5" /><XAxis dataKey="period" tick={{ fill: "var(--muted)", fontSize: 12 }} tickLine={false} axisLine={false} minTickGap={24} /><YAxis tickFormatter={(v) => v + "%"} tick={{ fill: "var(--muted)", fontSize: 12 }} tickLine={false} axisLine={false} width={62} /><Tooltip contentStyle={tooltipStyle} formatter={(v, name) => [Number(v).toLocaleString("vi-VN", { maximumFractionDigits: 4 }) + "%", name]} labelFormatter={(label) => { const row = displayed.find((r) => r.period === label); return String(label) + " · " + row?.data_kind; }} />
-              <Bar dataKey="sampleSupply" stackId="supply" name="APY gửi · SIMULATED" fill="#bfd2fb" stroke="#245bd6" strokeDasharray="3 2" maxBarSize={32} isAnimationActive={false} /><Bar dataKey="sampleBorrow" stackId="borrow" name="APY vay · SIMULATED" fill="#f3c9ad" stroke="#a84616" strokeDasharray="3 2" maxBarSize={32} isAnimationActive={false} />
-              <Bar dataKey="chainSupply" stackId="supply" name="APY gửi · ON_CHAIN" fill="#245bd6" maxBarSize={32} isAnimationActive={false} /><Bar dataKey="chainBorrow" stackId="borrow" name="APY vay · ON_CHAIN" fill="#a84616" maxBarSize={32} isAnimationActive={false} />
-            </BarChart></ResponsiveContainer></div> : <p className="hub-empty">{busy ? "Đang tải nhật ký…" : "Chưa có dữ liệu nhật ký để vẽ biểu đồ."}</p>}
+          {chartRows.length ? <RatesAnalyticsChart chartRows={chartRows} displayed={displayed} /> : <p className="hub-empty">{busy ? "Đang tải nhật ký…" : "Chưa có dữ liệu nhật ký để vẽ biểu đồ."}</p>}
           <div className="analytics-legend"><span><i />APY gửi</span><span><i className="borrow" />APY vay</span><span><i className="sample" />SIMULATED</span><span>Cột đậm: ON_CHAIN</span></div>
           <p className="hub-note">{auditCid === LIVE_RATES_OPTION ? <>Nguồn: <code>GET /api/analytics/rates</code>{ratesMeta ? ` (${ratesMeta.network} · block #${ratesMeta.blockNumber})` : ""}.</> : <>Nguồn CID: <code>{auditCid || "Chưa chọn"}</code>.</>} Mỗi kỳ giữ nhãn nguồn riêng; dữ liệu mẫu không được trình bày như số liệu on-chain.</p>
           <details className="hub-data-details"><summary>Xem bảng số liệu APY</summary><div className="hub-table-scroll" tabIndex={0} role="region" aria-label="Bảng số liệu hồ sơ"><table><caption className="sr-only">APY gửi và vay theo tháng cùng nguồn dữ liệu</caption><thead><tr><th>Kỳ</th><th>APY gửi</th><th>APY vay</th><th>Nguồn</th></tr></thead><tbody>{displayed.map((r) => <tr key={r.period}><td data-label="Kỳ">{r.period}</td><td data-label="APY gửi">{r.supply_apy_percent.toLocaleString("vi-VN")}%</td><td data-label="APY vay">{r.borrow_apy_percent.toLocaleString("vi-VN")}%</td><td data-label="Nguồn">{r.data_kind}</td></tr>)}</tbody></table></div></details>
         </section>
         <section className="panel analytics-panel" aria-labelledby="wallet-title"><div className="hub-section-heading"><div><p className="eyebrow">ĐƠN VỊ ĐỊNH GIÁ: MYUSDT</p><h2 id="wallet-title">Thành phần số dư ví</h2></div><span className="hub-provenance">{connection.mode === "sample" ? "SIMULATED" : "BACKEND READ"}</span></div>
           {connection.mode === "api" ? <form className="analytics-wallet" onSubmit={(e) => { e.preventDefault(); void loadWallet(); }}><div className="field"><label htmlFor="analytics-wallet">Địa chỉ ví</label><input id="analytics-wallet" required value={walletAddress} onChange={(e) => { request.current?.abort(); setBusy(false); setWalletAddress(e.target.value); setWalletRows([]); setLoadedWallet(""); setWalletBlock(null); }} /></div><button className="button secondary" disabled={busy}>Đọc số dư ví</button></form> : <p className="hub-note">Đọc phiên Borrowing Console L03 trong trình duyệt. Đổi ví demo ở thanh trên để so sánh; cập nhật mỗi 3 giây.</p>}
-          {walletRows.length ? <><div className="analytics-chart" role="img" aria-label="Bốn thanh so sánh MyUSDT khả dụng, giá trị thế chấp, nợ gốc DebtToken và lãi vay tích lũy. Nợ là nghĩa vụ phải trả, không cộng vào tổng tài sản.">
-            <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 800, height: 320 }}><BarChart data={walletRows} layout="vertical" margin={{ left: 0, right: 20, top: 8, bottom: 8 }} accessibilityLayer>
-              <CartesianGrid horizontal={false} stroke="var(--line)" strokeDasharray="3 5" /><XAxis type="number" tickCount={3} tick={{ fill: "var(--muted)", fontSize: 12 }} tickFormatter={(v) => Number(v).toLocaleString("vi-VN", { notation: "compact" })} tickLine={false} axisLine={false} /><YAxis type="category" dataKey="key" width={86} tickFormatter={(v) => ({ myusdt: "MyUSDT", collateral: "Thế chấp", debt: "Nợ gốc", interest: "Lãi vay" } as Record<string, string>)[v as string] || v} tick={{ fill: "var(--muted)", fontSize: 12 }} tickLine={false} axisLine={false} /><Tooltip contentStyle={tooltipStyle} labelFormatter={(_v, payload) => payload?.[0]?.payload?.name || ""} formatter={(_v, _name, context) => [amountLabel(context.payload.wad, 6) + " MyUSDT", "Giá trị"]} /><Bar dataKey="amount" name="MyUSDT" maxBarSize={38} isAnimationActive={false}>{walletRows.map((r, i) => <Cell key={r.key} fill={COLORS[i]} />)}</Bar>
-            </BarChart></ResponsiveContainer></div><dl className="analytics-values">{walletRows.map((r) => <div key={r.key}><dt>{r.name}</dt><dd title={amountLabel(r.wad, 18)}>{amountLabel(r.wad, 4)}</dd></div>)}</dl></> : <p className="hub-empty">{busy ? "Đang đọc số dư…" : "Nhập địa chỉ ví rồi đọc số dư từ backend."}</p>}
+          {walletRows.length ? <><WalletBalanceChart walletRows={walletRows} /><dl className="analytics-values">{walletRows.map((r) => <div key={r.key}><dt>{r.name}</dt><dd title={amountLabel(r.wad, 18)}>{amountLabel(r.wad, 4)}</dd></div>)}</dl></> : <p className="hub-empty">{busy ? "Đang đọc số dư…" : "Nhập địa chỉ ví rồi đọc số dư từ backend."}</p>}
           <p className="hub-note">{loadedWallet && <>Ví: <code>{loadedWallet}</code>{walletBlock !== null ? ` (block #${walletBlock})` : ""}. </>}Nợ gốc và lãi vay là nghĩa vụ phải trả, không cộng vào tổng tài sản. NFT thế chấp hiển thị theo định giá MyUSDT, không phải số lượng NFT.</p>
         </section>
       </div>

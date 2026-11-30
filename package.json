@@ -25,7 +25,8 @@
     "deploy:hi02": "hardhat run scripts/deploy_hi02.js --network localhost",
     "deploy:hi05": "hardhat run scripts/deploy_hi05.js --network localhost",
     "demo:fast-forward": "hardhat run scripts/fast_forward_time.js --network localhost",
-    "verify:h02": "hardhat run scripts/verify_h02.js --network localhost"
+    "verify:h02": "hardhat run scripts/verify_h02.js --network localhost",
+    "verify:sepolia": "hardhat run scripts/verify_sepolia_etherscan.js --network sepolia"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.0.2",

@@ -1,4 +1,4 @@
-consistency  C:\Users\ASUS\Documents\GitHub\IS355.R11-DeFi-Lending-DApp\frontend\out\analytics\index.html
+consistency  frontend\out\analytics\index.html
 
 1440x900  3 screens  42 FAIL  16 WARN
   FAIL hero-fill       main#main-content > div.hub-connection  "Mẫu cục bộ · SIMULATED Đổi nguồn dữ liệu"
@@ -368,4 +368,4 @@ checks
   PASS assumed                PASS run-on                 PASS form-fields
   PASS form-send
 
-total  82 FAIL  21 WARN  (crops and report.json in C:\Users\ASUS\Documents\GitHub\IS355.R11-DeFi-Lending-DApp\frontend\.taste-skill\l04\analytics-consistency-final)
+total  82 FAIL  21 WARN  (crops and report.json in frontend\.taste-skill\l04\analytics-consistency-final)
