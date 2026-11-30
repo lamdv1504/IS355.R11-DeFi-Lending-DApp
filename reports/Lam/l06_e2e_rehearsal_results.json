@@ -1,0 +1,197 @@
+{
+  "task": "L06",
+  "scope": "LIVE_FULLSTACK_CHROME_E2E_WALKTHROUGH",
+  "generated_at_utc": "2026-11-30T03:03:23Z",
+  "note": "All transactions were prepared by real FastAPI Q05, reviewed in real Next.js UI on Google Chrome, signed via EIP-1193 test wallet bridge, and mined on ephemeral Hardhat 31337. Real MetaMask browser extension popups (EIP-191, Gas Approve, Reject) are separately evidenced in Q07 (`reports/Quan/screenshots/q07_ui_01,08,09`).",
+  "browser_product": "Chrome/158.0.8127.38",
+  "viewport": "1440x900",
+  "loan_agreement_cid": "bafkreigkppxwcxibzusj5deig5lki2l64m6tgtlilvpvymbu6tnxrsszha",
+  "borrower_a_debt_after_60d_ui": "508,2192",
+  "lender_a_withdraw_amount_ui": "1008.219200279046169",
+  "total_ui_transactions_signed": 17,
+  "succeeded_transactions": 17,
+  "failed_transactions": 0,
+  "unexpected_errors_count": 0,
+  "unexpected_errors": [],
+  "screenshots": [
+    "l06_01_step1_lender_deposit_1000.png",
+    "l06_02_gas_usd_review_modal.png",
+    "l06_03_step2_borrower_borrow_500.png",
+    "l06_04_ipfs_pdf_owner_200.png",
+    "l06_05_ipfs_pdf_unauthorized_403.png",
+    "l06_06_analytics_demo_toolbar.png",
+    "l06_07_step3_after_60d_repay_unlocked.png",
+    "l06_08_step4_lender_withdraw_profit.png",
+    "l06_09_ext_nft_transfer_owner_b.png",
+    "l06_10_ext_hf_warning_yellow.png",
+    "l06_11_ext_hf_danger_liquidate.png",
+    "l06_12_ext_liquidated_confirmed.png"
+  ],
+  "transactions": [
+    {
+      "role": "lender_a",
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "hash": "0xeb080d2f5c2483d9f9a68aca4222914d46c016fc7fd061202745eec20c1f7ab3",
+      "blockNumber": 18,
+      "gasUsed": 46406,
+      "status": 1
+    },
+    {
+      "role": "lender_a",
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+      "hash": "0x7483e1b7b4279e1f81d548460558e3baf9fdb17ffdaacc144184aad8c8f7f160",
+      "blockNumber": 19,
+      "gasUsed": 281751,
+      "status": 1
+    },
+    {
+      "role": "borrower_a",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "hash": "0xdc131516ee431415b47d4a9f9cd4349ac2bc1f703f0f4bcb4879033a32ccb6af",
+      "blockNumber": 20,
+      "gasUsed": 48691,
+      "status": 1
+    },
+    {
+      "role": "borrower_a",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+      "hash": "0x87c10344c578189a92e193130827bfb68df90b7225d4f66cda792209723a358e",
+      "blockNumber": 21,
+      "gasUsed": 412239,
+      "status": 1
+    },
+    {
+      "role": "borrower_a",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+      "hash": "0xa09ebabf13e5970a4c5da395f5280392ef67426be6070b84067393e74d1b2477",
+      "blockNumber": 22,
+      "gasUsed": 344868,
+      "status": 1
+    },
+    {
+      "role": "borrower_a",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "hash": "0xcffedb6e6063749ca4c6d31e2cbb137183675ecc9297962cef08b917e39c2d74",
+      "blockNumber": 24,
+      "gasUsed": 46430,
+      "status": 1
+    },
+    {
+      "role": "borrower_a",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+      "hash": "0x21c836ac0363fd894ca12e89c325d89c54e1f2e1aa0f81c4a345d34bd74b7ff7",
+      "blockNumber": 25,
+      "gasUsed": 220551,
+      "status": 1
+    },
+    {
+      "role": "lender_a",
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+      "hash": "0x2aff1e9d7491c3d51aaa451dcba2ee750647744818eedbb87ac08faf7730f18e",
+      "blockNumber": 26,
+      "gasUsed": 116237,
+      "status": 1
+    },
+    {
+      "role": "lender_a",
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "hash": "0x9fcf035c16e4c91c959592d4a78e29c95518f52ccd75d49a85b76172a5864dee",
+      "blockNumber": 27,
+      "gasUsed": 46406,
+      "status": 1
+    },
+    {
+      "role": "lender_a",
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+      "hash": "0xa110ae4b348d090901bb1d4a01b2fcaee2a8dcaa86b9d7d04d027bf1bce225b8",
+      "blockNumber": 28,
+      "gasUsed": 281751,
+      "status": 1
+    },
+    {
+      "role": "lender_a",
+      "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "to": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+      "hash": "0x1a87f580035d9d5bd3810dd2472c9e2186390b7e1c47e6e01d9b8639061844f7",
+      "blockNumber": 29,
+      "gasUsed": 57902,
+      "status": 1
+    },
+    {
+      "role": "borrower_b",
+      "from": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "to": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "hash": "0xfd43d2266552207175e0e1dcada6c09d0e4d2b09b4888a2cd4193b6fc4f08839",
+      "blockNumber": 30,
+      "gasUsed": 48691,
+      "status": 1
+    },
+    {
+      "role": "borrower_b",
+      "from": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "to": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+      "hash": "0x3fd7a56b86de0030bd3282c75ec256215d701947009cf1772556d08e4cb98c8a",
+      "blockNumber": 31,
+      "gasUsed": 412239,
+      "status": 1
+    },
+    {
+      "role": "borrower_b",
+      "from": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "to": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+      "hash": "0x16eb8b8a938e97dc9366f6879ce838b00b8a7e32657ec8e5cc15b9d9ba788624",
+      "blockNumber": 32,
+      "gasUsed": 361968,
+      "status": 1
+    },
+    {
+      "role": "admin",
+      "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "to": "0x8A791620dd6260079BF849Dc5567aDC3F2FdC318",
+      "hash": "0x2f185395fb3e8a80e78df85fdc07443c54305fbd7f90e0c2a0559de6a39a5b0b",
+      "blockNumber": 34,
+      "gasUsed": 35221,
+      "status": 1
+    },
+    {
+      "role": "liquidator",
+      "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "hash": "0xb748162dbdb565f062bd3b27a77e56e3286c8b4e311110e5c1c6aa15eb35e4f3",
+      "blockNumber": 35,
+      "gasUsed": 46430,
+      "status": 1
+    },
+    {
+      "role": "liquidator",
+      "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "to": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+      "hash": "0xda16949d8127b98871aef389daba9977e1018dadac25f7b4fab3536075105949",
+      "blockNumber": 36,
+      "gasUsed": 229158,
+      "status": 1
+    }
+  ],
+  "final_onchain_state": {
+    "collateral_nft_1_owner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "collateral_nft_1_returned_to_borrower_a": true,
+    "collateral_nft_2_owner": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "collateral_nft_2_seized_by_liquidator": true,
+    "position_nft_2_owner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "position_nft_2_transferred_to_lender_b": true,
+    "borrower_a_debt_token_wad": "0",
+    "borrower_b_debt_token_wad": "0",
+    "lender_a_final_myusdt_wad": "1008219200279046169000",
+    "pool_available_liquidity_wad": "1000000020611364789000"
+  }
+}

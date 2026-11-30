@@ -8,11 +8,14 @@ uvicorn[standard]>=0.29.0
 pydantic>=2.7.0
 python-multipart>=0.0.9
 
-# Environment, HTTP & IPFS Document Generation
+# Environment, HTTP & Document / Report Generation
 python-dotenv>=1.0.1
 requests>=2.31.0
 reportlab>=4.1.0
 pillow>=10.0.0
+python-docx>=1.1.0
+python-pptx>=1.0.0
+openpyxl>=3.1.0
 
 # Security & AES-256-GCM Encryption (RBAC / Private IPFS Documents)
 cryptography>=42.0.0

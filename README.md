@@ -178,11 +178,13 @@ Copy-Item .env.example .env
 npx hardhat run scripts/verify_sepolia_etherscan.js --network sepolia
 ```
 
-### 7.4. Báo cáo tổng hợp & minh chứng chính
+### 7.4. Báo cáo tổng hợp, Slide & Kịch bản Demo cuối kỳ
 
+- [Báo cáo Đồ án Cuối kỳ — Word (`final_report.docx`, font > 14 pt, L06)](reports/final_report.docx) · [Slide Thuyết trình (`final_presentation.pptx`, 18 slides > 18 pt, L06)](reports/final_presentation.pptx)
+- [Kịch bản Trình diễn Demo Trực tiếp & Phân công 4 Thành viên (`docs/demo_script.md`, L06)](docs/demo_script.md) · [Bảng Kế hoạch & Rubric 50 điểm đã cập nhật (Excel)](reports/Ke_hoach_Blockchain_L06_Checked.xlsx)
 - [Báo cáo Benchmark Phí Gas, Hiệu năng IPFS, Tài chính Toàn diện (Unbanked) & Đối chiếu Rubric 50 điểm (H04)](reports/financial_inclusion_and_benchmark.md)
 - [Checklist Kiểm thử Bảo mật, Ngoại lệ, IPFS Offline Fallback & Diễn tập Demo 3 Vòng (Q07)](reports/security_and_demo_checklist.md)
-- [Mục lục toàn bộ báo cáo kiểm thử (H01–H04, HI01–HI06, Q01–Q07, L01–L05)](reports/README.md) · [Mục lục tài liệu thiết kế & bảng ánh xạ đường dẫn theo Kế hoạch gốc](docs/README.md)
+- [Mục lục toàn bộ báo cáo kiểm thử (H01–H04, HI01–HI06, Q01–Q07, L01–L06)](reports/README.md) · [Mục lục tài liệu thiết kế & bảng ánh xạ đường dẫn theo Kế hoạch gốc](docs/README.md)
 
 ## 8. Phạm vi thực hiện
 
