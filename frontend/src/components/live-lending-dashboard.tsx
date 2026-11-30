@@ -1,5 +1,5 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Coins, Wallet, BadgePercent, Activity, Plus } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { useWallet } from "@/components/wallet-provider";
@@ -10,6 +10,8 @@ import { exactAmount, parseAmount } from "@/lib/wad";
 import { address, same, type Operation } from "@/lib/wallet-transactions";
 import { walletError } from "@/lib/wallet-client";
 
+const SECONDS_PER_YEAR = 31_536_000n;
+const BPS = 10_000n;
 const InterestChart = dynamic(() => import("@/components/interest-chart").then((module) => module.InterestChart), { ssr: false, loading: () => <p className="live-empty" role="status">Đang tải biểu đồ dự phóng…</p> });
 
 export default function LiveLendingDashboard() {
@@ -19,8 +21,19 @@ export default function LiveLendingDashboard() {
   const wallet = useLiveData(state.account ? "/api/accounts/" + state.account + "/snapshot" : null);
   const entries = array(positions.data?.positions).filter((p) => p.owner && same(p.owner, state.account));
   const poolInfo = obj(pool.data?.pool), rates = obj(pool.data?.interest_rates);
+  const supplyAprBps = typeof obj(rates.supply_apr).bps === "number" ? Number(obj(rates.supply_apr).bps) : 0;
   const principal = state.account && positions.data ? entries.reduce((n,p) => n + BigInt(wad(p.principal) || "0"), 0n) : null;
   const earned = state.account && positions.data ? entries.reduce((n,p) => n + BigInt(wad(p.earned_interest) || "0"), 0n) : null;
+  const accruing = principal !== null && principal > 0n && supplyAprBps > 0 && positions.fetchedAt > 0;
+  const [tickMs, setTickMs] = useState(0);
+  useEffect(() => {
+    if (!accruing) return;
+    const timer = setInterval(() => setTickMs(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [accruing]);
+  const elapsedSeconds = accruing && tickMs > positions.fetchedAt ? BigInt(Math.floor((tickMs - positions.fetchedAt) / 1000)) : 0n;
+  const liveInterestDelta = accruing ? (principal! * BigInt(supplyAprBps) * elapsedSeconds) / (SECONDS_PER_YEAR * BPS) : 0n;
+  const displayEarned = earned !== null ? earned + liveInterestDelta : null;
   const [kind, setKind] = useState<"supply" | "withdraw" | "transfer">("supply");
   const [amount, setAmount] = useState("1000");
   const [positionId, setPositionId] = useState("");
@@ -57,7 +70,7 @@ export default function LiveLendingDashboard() {
         <article className="kpi-card kpi-featured"><div className="kpi-top"><span>Supply APY tham khảo</span><BadgePercent size={20} /></div><div className="kpi-value">{percentage(obj(rates.supply_apy_reference).percent)}</div><div className="kpi-foot">APR {percentage(obj(rates.supply_apr).percent)} / năm</div></article>
         <article className="kpi-card"><div className="kpi-top"><span>Tổng vốn gửi Pool</span><Coins size={20} /></div><div className="kpi-value">{money(wad(poolInfo.total_supplied),2)}</div><div className="kpi-foot">MyUSDT · toàn Pool</div></article>
         <article className="kpi-card"><div className="kpi-top"><span>Vốn gốc của bạn</span><Wallet size={20} /></div><div className="kpi-value">{money(principal,2)}</div><div className="kpi-foot">{state.account && positions.data ? entries.length : "—"} NFT vị thế</div></article>
-        <article className="kpi-card"><div className="kpi-top"><span>Lãi đã tích lũy</span><Activity size={20} /></div><div className="kpi-value interest-value">{money(earned,8)}</div><div className="kpi-foot">MyUSDT · đọc từ contract</div></article>
+        <article className="kpi-card"><div className="kpi-top"><span>Lãi đã tích lũy</span><Activity size={20} /></div><div className="kpi-value interest-value">{money(displayEarned,8)}</div><div className="kpi-foot">{accruing ? "MyUSDT · nhảy mỗi giây · đồng bộ contract" : "MyUSDT · đọc từ contract"}</div></article>
       </section>
       <div className="overview-grid">
         <section className="panel live-form-panel" aria-labelledby="lending-form-title"><div className="panel-head"><h2 id="lending-form-title">Giao dịch cho vay</h2><span className="rate-tag">Khả dụng {money(wad(pool.data?.available_liquidity),2)} MyUSDT</span></div>

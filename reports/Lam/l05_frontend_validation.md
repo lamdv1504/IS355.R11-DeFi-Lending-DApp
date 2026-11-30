@@ -47,7 +47,7 @@ Chỉ dùng script headless của skill, từng Chrome riêng và tuần tự. L
 
 Layout checker độc lập không đạt: các nhóm edge-left, screen-short/screen-height, neighbour, hero-fold còn chỉ ra khác biệt với quy tắc một section mỗi màn hình. Gate còn các cảnh báo về khoảng cách, grid, empty state, heading và phần hình ảnh. Giữ dashboard hiện có trong phạm vi L05; không đánh dấu các lỗi chưa waiver là PASS.
 
-Giới hạn vòng kiểm tra: [SKILL.md](C:/Users/ASUS/.codex/plugins/cache/taste-skill/taste-skill/2.5.1/skills/taste-skill/SKILL.md:278) quy định “three rounds at most”. Đã dừng chỉnh thiết kế sau vòng 3 và lưu toàn bộ kết quả, không reset gate hoặc sửa kit.
+Giới hạn vòng kiểm tra: `taste-skill` phiên bản `2.5.1` (`SKILL.md`, dòng 278; tái lập theo [skills-lock.json](../../frontend/skills-lock.json)) quy định “three rounds at most”. Đã dừng chỉnh thiết kế sau vòng 3 và lưu toàn bộ kết quả, không reset gate hoặc sửa kit.
 
 Kết quả thô: [vòng 1](l05/gate-round-1.json), [vòng 2](l05/gate-round-2.json), [gate cuối](l05/design-gate.json), [waiver cụ thể](l05/design-waivers.json).
 
@@ -159,6 +159,8 @@ Các cảnh báo dưới đây được giữ nguyên để người xem đánh 
 Đo bản build ba lần mỗi kích thước, lấy median. Sau tách tải biểu đồ, JavaScript parsed giảm từ 1069,8 xuống 637,8 KiB; JS gzip từ 325,9 xuống 199,1 KiB. Tổng transfer khoảng 405 KiB. JS parsed còn WARN so với ngân sách skill; giữ các thư viện Next/React/Ethers cần cho ứng dụng và tải biểu đồ theo nhu cầu. Font 180,4 KiB còn WARN, giữ đủ bốn weight Be Vietnam Pro hỗ trợ tiếng Việt theo giao diện hiện có.
 
 Kết quả vẫn FAIL ở broken requests: một request `/api/pool?network=local` bị từ chối kết nối trong mỗi viewport do backend port 8000 chưa chạy. Không chặn request hoặc thay bằng dữ liệu giả để vượt kiểm tra. Bài HTTP cô lập xác minh API riêng. Host CPU 27/57% khiến phép đo thời gian có giới hạn độ tin cậy; đây là số đo CPU tổng hợp, không phải Core Web Vitals thực địa.
+
+> **Cập nhật đối chiếu sau khi bật đủ Backend `:8000` (nhánh `Q07` & `fix/audit-m2-sepolia-live-ui-gaps`):** Giữ nguyên số liệu lịch sử `L05` bên dưới để đảm bảo trung thực; khi chạy đồng thời Backend FastAPI `:8000` + Hardhat `:8545`, kiểm tra trình duyệt Chrome thật ở [`reports/security_and_demo_checklist.md`](../security_and_demo_checklist.md) (Mục 6) và [`reports/Hung/h04_browser_ui_benchmark.json`](../Hung/h04_browser_ui_benchmark.json) xác nhận **`broken_requests = 0`**, **`console_errors = 0`** trên `/` và tải/xác minh SHA-256 PDF `200` + chặn `403` trực tiếp trên `/documents/`.
 
 Chi tiết: [performance.json](l05/performance.json), [trước tối ưu](l05/performance-before-lazy-chart.json).
 

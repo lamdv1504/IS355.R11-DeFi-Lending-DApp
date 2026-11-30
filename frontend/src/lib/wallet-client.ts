@@ -12,8 +12,9 @@ export interface TxRecord {
   hash: string; intentId: string; apiOrigin: string; network: NetworkId; account: string; action: Operation["action"]; cid?: string; amountWad?: string;
   status: "pending" | "confirmed" | "failed"; blockNumber?: number;
 }
+export const DEFAULT_ETH_USD_PRICE = "2500";
 export interface WalletState {
-  mode: "live" | "sample"; baseUrl: string; network: NetworkId; account: string; chainId: number | null;
+  mode: "live" | "sample"; baseUrl: string; ethUsdPrice: string; network: NetworkId; account: string; chainId: number | null;
   session: WalletSession | null; epoch: number; revision: number; busy: boolean;
   phase: "idle" | "connecting" | "authenticating" | "preparing" | "review" | "signing" | "confirming";
   quote: Prepared | null; records: TxRecord[]; agreementCid: string; error: string; notice: string;
@@ -58,7 +59,7 @@ export class WalletClient {
     this.options = options;
     this.now = options.now || Date.now; this.fetcher = options.fetcher || fetch;
     this.pause = options.pause || ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
-    this.state = { mode: "live", baseUrl: apiBase(options.baseUrl || "http://127.0.0.1:8000"), network: "local",
+    this.state = { mode: "live", baseUrl: apiBase(options.baseUrl || "http://127.0.0.1:8000"), ethUsdPrice: DEFAULT_ETH_USD_PRICE, network: "local",
       account: "", chainId: null, session: null, epoch: 0, revision: 0, busy: false, phase: "idle",
       quote: null, records: [], agreementCid: "", error: "", notice: "" };
   }
@@ -104,6 +105,12 @@ export class WalletClient {
   }
   setMode(mode: WalletState["mode"]) { if (mode !== this.state.mode) this.invalidate({ mode }); }
   configure(baseUrl: string) { const origin = apiBase(baseUrl); if (origin !== this.state.baseUrl) this.invalidate({ baseUrl: origin }); }
+  setEthUsdPrice(raw: string) {
+    const cleaned = raw.trim().replace(",", ".");
+    if (!cleaned) { this.emit({ ethUsdPrice: "" }); return; }
+    if (!/^\d+(\.\d{1,4})?$/.test(cleaned) || Number(cleaned) <= 0) throw new Error("Giá ETH tham khảo (USD) phải là số dương hợp lệ.");
+    this.emit({ ethUsdPrice: cleaned });
+  }
   disconnect() { this.invalidate({ account: "", chainId: null, notice: "Đã ngắt phiên ứng dụng. Tài khoản trong MetaMask được giữ nguyên." }); }
   dismissError() { this.emit({ error: "" }); }
   dismissNotice() { this.emit({ notice: "" }); }
@@ -229,7 +236,9 @@ export class WalletClient {
         this.emit({ agreementCid: String(agreement.cid) });
       }
       expectedCall(this.options.registry, network, account, operation);
-      const body = await this.post("/api/transactions/prepare", { account, network, chain_id: CHAINS[network], action: operation.action, args: operation.args, duration_seconds: 30 * 86400 });
+      const preparePayload: Record<string, unknown> = { account, network, chain_id: CHAINS[network], action: operation.action, args: operation.args, duration_seconds: 30 * 86400 };
+      if (this.state.ethUsdPrice) preparePayload.eth_usd_price = this.state.ethUsdPrice;
+      const body = await this.post("/api/transactions/prepare", preparePayload);
       this.guard(epoch); await this.checkWallet(account, network); this.guard(epoch);
       const quote = validatePrepared(body, this.options.registry, network, account, operation, epoch, this.now());
       this.emit({ quote }); return quote;

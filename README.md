@@ -135,7 +135,56 @@ DeFi-Lending-DApp/
     └── Quan/
 ```
 
-## 7. Phạm vi thực hiện
+## 7. Hướng dẫn cài đặt & chạy nhanh (Quick Start)
+
+### 7.1. Cài đặt môi trường lần đầu
+
+```powershell
+# 1. Cài đặt dependency Smart Contract (Hardhat) và Frontend (Next.js)
+npm ci --include=dev
+npm --prefix frontend ci
+
+# 2. Tạo môi trường ảo Python và cài đặt thư viện Backend/Web3/IPFS
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 3. Tạo file .env từ mẫu và sinh khóa ngẫu nhiên (KHÔNG commit .env)
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -c "import secrets; print('AUTH_TOKEN_SECRET=' + secrets.token_urlsafe(48)); print('DOCUMENT_AES_KEY_HEX=' + secrets.token_hex(32))"
+```
+
+### 7.2. Khởi chạy 1 lệnh toàn hệ thống (Local Hardhat + IPFS + FastAPI + Next.js)
+
+- **Windows:**
+  ```powershell
+  .\scripts\start_all.bat
+  ```
+- **Linux / macOS:**
+  ```bash
+  ./scripts/start_all.sh
+  ```
+- Sau khi khởi chạy: mở DApp tại `http://127.0.0.1:3000` và Swagger API tại `http://127.0.0.1:8000/docs`.
+
+### 7.3. Chạy kịch bản Demo tự động & Xác minh bảo mật
+
+```powershell
+# Kịch bản Demo chuẩn 4 bước HI06 (1000 -> 500 -> Trả nợ -> Rút vốn + NFT Transfer + Liquidation)
+.\.venv\Scripts\python.exe scripts/run_demo_scenario.py
+
+# Xác minh bảo mật, IPFS Kubo --offline fallback, Sepolia read-only & diễn tập 3 vòng Q07
+.\.venv\Scripts\python.exe scripts/run_q07_verification.py
+
+# (Tùy chọn) Verify mã nguồn 7 hợp đồng Sepolia lên Etherscan sau khi điền ETHERSCAN_API_KEY vào .env
+npx hardhat run scripts/verify_sepolia_etherscan.js --network sepolia
+```
+
+### 7.4. Báo cáo tổng hợp & minh chứng chính
+
+- [Báo cáo Benchmark Phí Gas, Hiệu năng IPFS, Tài chính Toàn diện (Unbanked) & Đối chiếu Rubric 50 điểm (H04)](reports/financial_inclusion_and_benchmark.md)
+- [Checklist Kiểm thử Bảo mật, Ngoại lệ, IPFS Offline Fallback & Diễn tập Demo 3 Vòng (Q07)](reports/security_and_demo_checklist.md)
+- [Mục lục toàn bộ báo cáo kiểm thử (H01–H04, HI01–HI06, Q01–Q07, L01–L05)](reports/README.md) · [Mục lục tài liệu thiết kế & bảng ánh xạ đường dẫn theo Kế hoạch gốc](docs/README.md)
+
+## 8. Phạm vi thực hiện
 
 Đây là dự án học thuật nhằm nghiên cứu và minh họa mô hình DeFi Lending. MyUSDT là token giả lập phục vụ thử nghiệm; các giao dịch được thực hiện trên mạng local hoặc testnet. Tài sản, dữ liệu và khoản vay trong demo không đại diện cho tiền hoặc tài sản có giá trị thực tế.
 

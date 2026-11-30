@@ -39,7 +39,7 @@ Phần lớn kết quả Taste liên quan hero toàn màn hình, chiều cao sec
 
 Cần giữ riêng các mục chưa xác minh: `focus-visible` tại ô tìm NFT và nút đặt lại mô phỏng. CSS có focus ring; chưa hoàn tất xác minh thủ công hai điểm này trong browser tương tác. Không coi chúng là đã PASS. Phát hiện `placeholder` coi phần thập phân của lãi như số điện thoại mẫu là nhận diện sai của checker; không có số liên hệ giả trên trang.
 
-[Taste SKILL.md](../../frontend/.agents/skills/design-taste-frontend/SKILL.md) ghi: “Fix what it lists and run it again until its last line is `GATE: PASS` or `GATE: OPEN`, three rounds at most”. [Gate reference](../../frontend/.agents/skills/design-taste-frontend/references/gate.md) yêu cầu dừng sửa khi hết vòng và báo các FAIL còn mở. Vì vậy mã được giữ ở bản cuối đã build; báo cáo này không tuyên bố đã qua toàn bộ Taste.
+Tài liệu `design-taste-frontend` (`SKILL.md`, tái lập nguồn theo [skills-lock.json](../../frontend/skills-lock.json)) ghi: “Fix what it lists and run it again until its last line is `GATE: PASS` or `GATE: OPEN`, three rounds at most”. Tài liệu `references/gate.md` của skill yêu cầu dừng sửa khi hết vòng và báo các FAIL còn mở. Vì vậy mã được giữ ở bản cuối đã build; báo cáo này không tuyên bố đã qua toàn bộ Taste.
 
 ## Hiệu năng
 

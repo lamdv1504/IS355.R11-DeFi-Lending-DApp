@@ -198,6 +198,7 @@ class WalletAuthManager:
                 "sid": session_id,
                 "iat": issued_at,
                 "exp": expires_at,
+                "auth_sig": signature,
             }
         )
         return {
@@ -235,6 +236,12 @@ class WalletAuthManager:
                 raise AuthenticationError("Bearer token roles are invalid.")
             if roles != self.roles_for(wallet):
                 raise AuthenticationError("Bearer token role claims are invalid.")
+            raw_auth_sig = payload.get("auth_sig")
+            auth_sig = (
+                raw_auth_sig
+                if isinstance(raw_auth_sig, str) and raw_auth_sig.startswith("0x")
+                else None
+            )
         except AuthenticationError:
             raise
         except (
@@ -246,7 +253,11 @@ class WalletAuthManager:
         ) as exc:
             raise AuthenticationError("Bearer token is malformed.") from exc
         return AccessContext.for_wallet(
-            wallet, roles, session_id=session_id, chain_id=chain_id
+            wallet,
+            roles,
+            session_id=session_id,
+            chain_id=chain_id,
+            wallet_auth_signature=auth_sig,
         )
 
     def roles_for(self, wallet_address: str) -> frozenset[Role]:

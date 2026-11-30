@@ -191,6 +191,7 @@ class AccessContext:
     roles: FrozenSet[Role] = frozenset({Role.GUEST})
     session_id: Optional[str] = None
     chain_id: Optional[int] = None
+    wallet_auth_signature: Optional[str] = None
 
     @classmethod
     def guest(cls) -> "AccessContext":
@@ -204,6 +205,7 @@ class AccessContext:
         *,
         session_id: str = "verified-session",
         chain_id: int = 31337,
+        wallet_auth_signature: Optional[str] = None,
     ) -> "AccessContext":
         norm_addr = normalize_wallet_address(wallet_address)
         role_set = frozenset(roles)
@@ -215,6 +217,7 @@ class AccessContext:
             roles=role_set,
             session_id=session_id,
             chain_id=chain_id,
+            wallet_auth_signature=wallet_auth_signature,
         )
 
 

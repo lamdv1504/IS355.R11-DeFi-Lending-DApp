@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+import os
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from eth_account import Account
-from web3 import Web3
+from web3 import HTTPProvider, Web3
+from web3.logs import DISCARD
 
 from backend.config import constants
 from backend.config.blockchain import get_web3
@@ -60,6 +62,53 @@ _POOL_WAD_FIELDS = {
     "supply_index",
 }
 
+DEFAULT_EVENT_LOG_CHUNK_SIZE = 5_000
+MIN_EVENT_LOG_CHUNK_SIZE = 500
+_LOG_RANGE_ERROR_MARKERS = (
+    "block range",
+    "max block",
+    "exceed",
+    "limit",
+    "too many",
+    "query returned more than",
+    "range is too large",
+    "10000",
+    "5000",
+    "-32005",
+    "-32602",
+    "413",
+)
+
+_PRUNED_HISTORY_ERROR_MARKERS = (
+    "4444",
+    "pruned",
+    "history unavailable",
+    "ancient",
+)
+
+
+def _is_log_range_error(exc: Exception) -> bool:
+    text = str(exc).lower()
+    return any(marker in text for marker in _LOG_RANGE_ERROR_MARKERS)
+
+
+def _is_pruned_history_error(exc: Exception) -> bool:
+    text = str(exc).lower()
+    return any(marker in text for marker in _PRUNED_HISTORY_ERROR_MARKERS)
+
+
+def _event_log_dedup_key(log: Any) -> tuple[str, int] | None:
+    if isinstance(log, Mapping):
+        tx_hash = log.get("transactionHash", log.get("transaction_hash"))
+        log_index = log.get("logIndex", log.get("log_index"))
+    else:
+        tx_hash = getattr(log, "transactionHash", getattr(log, "transaction_hash", None))
+        log_index = getattr(log, "logIndex", getattr(log, "log_index", None))
+    if tx_hash is None or log_index is None:
+        return None
+    tx_hex = tx_hash if isinstance(tx_hash, str) else Web3.to_hex(tx_hash)
+    return (tx_hex.lower(), int(log_index))
+
 
 def _format_wad(value: int) -> dict[str, str]:
     amount = int(value)
@@ -89,6 +138,7 @@ class Web3Service:
         network_name: str | None = None,
         *,
         w3: Any | None = None,
+        fallback_logs_w3: Any | None = None,
         app_settings: AppSettings = settings,
         contracts_config_path: Path | None = None,
         sepolia_deployment_path: Path | None = None,
@@ -96,6 +146,9 @@ class Web3Service:
         self.app_settings = app_settings
         self.network = app_settings.get_network(network_name)
         self.w3 = w3 or get_web3(self.network.name)
+        self._fallback_logs_w3 = fallback_logs_w3
+        self._fallback_raw_logs_cache: dict[tuple[str, int, int], list[Any]] = {}
+        self._historical_block_windows: list[tuple[int, int]] = []
         self.project_root = Path(__file__).resolve().parents[2]
         self.contracts_config_path = (
             Path(contracts_config_path)
@@ -142,8 +195,35 @@ class Web3Service:
                 )
             contracts.update(deployment.get("contracts", {}))
             registry["chainId"] = deployment.get("chainId", registry.get("chainId"))
+            self._historical_block_windows = self._extract_historical_windows(deployment)
         registry["contracts"] = contracts
         return registry
+
+    @staticmethod
+    def _extract_historical_windows(
+        deployment: Mapping[str, Any], *, max_window_span: int = 45
+    ) -> list[tuple[int, int]]:
+        """Group recorded testnet smoke-test block numbers into compact <=45-block windows."""
+        blocks: list[int] = []
+        for tx in deployment.get("smokeTestTransactions", ()):
+            if not isinstance(tx, Mapping):
+                continue
+            raw_bn = tx.get("blockNumber")
+            if isinstance(raw_bn, int) and not isinstance(raw_bn, bool) and raw_bn >= 0:
+                blocks.append(raw_bn)
+        if not blocks:
+            return []
+        unique = sorted(set(blocks))
+        windows: list[tuple[int, int]] = []
+        start = end = unique[0]
+        for bn in unique[1:]:
+            if bn - start + 1 <= max_window_span:
+                end = bn
+            else:
+                windows.append((start, end))
+                start = end = bn
+        windows.append((start, end))
+        return windows
 
     def _contract_entry(self, contract_name: str) -> Mapping[str, Any]:
         try:
@@ -500,6 +580,253 @@ class Web3Service:
             "is_approved": is_approved,
         }
 
+    def _event_log_chunk_size(self) -> int:
+        raw = os.getenv("ETH_GET_LOGS_CHUNK_SIZE", "").strip()
+        if raw.isdigit():
+            parsed = int(raw)
+            if parsed >= MIN_EVENT_LOG_CHUNK_SIZE:
+                return parsed
+        return DEFAULT_EVENT_LOG_CHUNK_SIZE
+
+    def _safe_latest_block_number(self) -> int | None:
+        eth = getattr(self.w3, "eth", None)
+        if eth is None:
+            return None
+        try:
+            raw_bn = eth.block_number
+            if isinstance(raw_bn, int) and not isinstance(raw_bn, bool) and raw_bn >= 0:
+                return raw_bn
+        except Exception:
+            return None
+        return None
+
+    @staticmethod
+    def _event_matches_filters(
+        decoded_event: Any, argument_filters: Mapping[str, Any]
+    ) -> bool:
+        if not argument_filters:
+            return True
+        args = (
+            decoded_event.get("args", {})
+            if isinstance(decoded_event, Mapping)
+            else getattr(decoded_event, "args", {})
+        )
+        if not isinstance(args, Mapping):
+            return False
+        for key, expected in argument_filters.items():
+            if key not in args:
+                return False
+            actual = args[key]
+            if isinstance(expected, str) and isinstance(actual, str):
+                if expected.lower() != actual.lower():
+                    return False
+            elif actual != expected:
+                return False
+        return True
+
+    def _get_fallback_logs_web3(self) -> Any | None:
+        if self._fallback_logs_w3 is not None:
+            return self._fallback_logs_w3
+        fallback_url = str(
+            getattr(self.app_settings, "sepolia_logs_fallback_rpc_url", "") or ""
+        ).strip()
+        if not fallback_url or fallback_url == self.network.rpc_url:
+            return None
+        self._fallback_logs_w3 = Web3(
+            HTTPProvider(fallback_url, request_kwargs={"timeout": 12})
+        )
+        return self._fallback_logs_w3
+
+    def _recover_pruned_logs_from_fallback(
+        self,
+        event: Any,
+        pruned_ranges: Sequence[tuple[int, int]],
+        argument_filters: Mapping[str, Any],
+    ) -> list[Any]:
+        """Recover EIP-4444 pruned historical logs from compact known windows via fallback RPC.
+
+        Uses one cached raw ``eth_getLogs`` request per ``(contract, window)`` so
+        multi-event readers like ``generate_credit_report()`` decode all event types
+        in memory without triggering public RPC rate limits.
+        """
+        if not pruned_ranges or not self._historical_block_windows:
+            return []
+        contract_address = getattr(event, "address", None)
+        process_receipt = getattr(event, "process_receipt", None)
+        if not contract_address or not callable(process_receipt):
+            return []
+        fallback_w3 = self._get_fallback_logs_web3()
+        if fallback_w3 is None:
+            return []
+
+        recovered: list[Any] = []
+        address_key = str(contract_address).lower()
+        for win_start, win_end in self._historical_block_windows:
+            intersects = any(
+                not (win_end < p_start or win_start > p_end)
+                for p_start, p_end in pruned_ranges
+            )
+            if not intersects:
+                continue
+            cache_key = (address_key, win_start, win_end)
+            raw_logs = self._fallback_raw_logs_cache.get(cache_key)
+            if raw_logs is None:
+                try:
+                    raw_logs = list(
+                        fallback_w3.eth.get_logs(
+                            {
+                                "address": contract_address,
+                                "fromBlock": win_start,
+                                "toBlock": win_end,
+                            }
+                        )
+                    )
+                except Exception:
+                    continue
+                self._fallback_raw_logs_cache[cache_key] = raw_logs
+            if not raw_logs:
+                continue
+            try:
+                decoded = process_receipt({"logs": raw_logs}, errors=DISCARD)
+            except Exception:
+                continue
+            for item in decoded:
+                if self._event_matches_filters(item, argument_filters):
+                    recovered.append(item)
+        return recovered
+
+    def fetch_event_logs(
+        self,
+        event: Any,
+        *,
+        from_block: int = 0,
+        to_block: int | str = "latest",
+        argument_filters: Mapping[str, Any] | None = None,
+        max_block_span: int | None = None,
+    ) -> list[Any]:
+        """Fetch contract event logs with automatic block-range chunking for public RPCs.
+
+        Public Sepolia RPC endpoints commonly enforce an ``eth_getLogs`` window cap
+        (typically 5,000–10,000 blocks) and may prune historical blocks under EIP-4444.
+        When scanning a wider range, this helper splits the query into inclusive windows,
+        adaptively halves the window if an upstream RPC enforces a tighter limit, and
+        recovers pruned historical windows via ``SEPOLIA_LOGS_FALLBACK_RPC_URL`` when available.
+        """
+        if isinstance(from_block, bool) or not isinstance(from_block, int) or from_block < 0:
+            raise ValueError("from_block must be a non-negative integer.")
+        filters = dict(argument_filters or {})
+        span = (
+            max_block_span
+            if isinstance(max_block_span, int) and max_block_span >= 1
+            else self._event_log_chunk_size()
+        )
+        min_span = min(MIN_EVENT_LOG_CHUNK_SIZE, span)
+
+        is_local = getattr(self.network, "is_local", self.network.name == "local")
+        resolved_to: int | None = None
+        if isinstance(to_block, int) and not isinstance(to_block, bool):
+            if to_block < from_block:
+                return []
+            resolved_to = to_block
+        elif isinstance(to_block, str) and to_block.strip().lower() == "latest":
+            if not is_local:
+                latest_bn = self._safe_latest_block_number()
+                if latest_bn is not None:
+                    if latest_bn < from_block:
+                        return []
+                    resolved_to = latest_bn
+
+        pruned_ranges: list[tuple[int, int]] = []
+        # Fast path: single RPC query when range is local or within chunk window.
+        if resolved_to is None or (resolved_to - from_block + 1) <= span:
+            try:
+                return list(
+                    event.get_logs(
+                        from_block=from_block,
+                        to_block=to_block if resolved_to is None else resolved_to,
+                        argument_filters=filters,
+                    )
+                )
+            except Exception as exc:
+                is_pruned = _is_pruned_history_error(exc) and not is_local
+                if not _is_log_range_error(exc) and not is_pruned:
+                    raise
+                if resolved_to is None:
+                    resolved_to = self._safe_latest_block_number()
+                if resolved_to is None or resolved_to < from_block:
+                    if is_pruned:
+                        return self._recover_pruned_logs_from_fallback(
+                            event, [(from_block, from_block)], filters
+                        )
+                    raise
+                if is_pruned and (resolved_to - from_block + 1) <= min_span:
+                    return self._recover_pruned_logs_from_fallback(
+                        event, [(from_block, resolved_to)], filters
+                    )
+                span = max(min_span, min(span, resolved_to - from_block + 1) // 2)
+
+        collected: list[Any] = []
+        seen: set[tuple[str, int]] = set()
+        cursor = from_block
+        current_span = span
+        while cursor <= resolved_to:
+            end = min(cursor + current_span - 1, resolved_to)
+            try:
+                chunk = event.get_logs(
+                    from_block=cursor,
+                    to_block=end,
+                    argument_filters=filters,
+                )
+            except Exception as exc:
+                if _is_log_range_error(exc) and current_span > min_span:
+                    current_span = max(min_span, current_span // 2)
+                    continue
+                if _is_pruned_history_error(exc) and not is_local:
+                    # Skip pruned historical EIP-4444 chunks while preserving unpruned recent windows.
+                    if end == resolved_to and current_span > min_span:
+                        current_span = max(min_span, current_span // 2)
+                        continue
+                    pruned_ranges.append((cursor, end))
+                    cursor = end + 1
+                    continue
+                raise
+            for item in chunk:
+                dedup_key = _event_log_dedup_key(item)
+                if dedup_key is not None:
+                    if dedup_key in seen:
+                        continue
+                    seen.add(dedup_key)
+                collected.append(item)
+            cursor = end + 1
+
+        if pruned_ranges and not is_local:
+            recovered = self._recover_pruned_logs_from_fallback(
+                event, pruned_ranges, filters
+            )
+            for item in recovered:
+                dedup_key = _event_log_dedup_key(item)
+                if dedup_key is not None:
+                    if dedup_key in seen:
+                        continue
+                    seen.add(dedup_key)
+                collected.append(item)
+            if recovered:
+                collected.sort(
+                    key=lambda item: (
+                        int(
+                            item.get("blockNumber", 0)
+                            if isinstance(item, Mapping)
+                            else getattr(item, "blockNumber", 0)
+                        ),
+                        int(
+                            item.get("logIndex", 0)
+                            if isinstance(item, Mapping)
+                            else getattr(item, "logIndex", 0)
+                        ),
+                    )
+                )
+        return collected
+
     def get_owned_collateral_nfts(
         self, owner_address: str, *, from_block: int = 0
     ) -> list[dict[str, Any]]:
@@ -508,33 +835,30 @@ class Web3Service:
         nft = self.get_contract("CollateralNFT")
         events = getattr(nft, "events", None)
         transfer_event = getattr(events, "Transfer", None)
-        if not callable(transfer_event):
-            return []
-        logs = transfer_event().get_logs(
-            from_block=from_block,
-            to_block="latest",
-            argument_filters={"to": owner},
-        )
+        logs: list[Any] = []
+        if callable(transfer_event):
+            logs = self.fetch_event_logs(
+                transfer_event(),
+                from_block=from_block,
+                to_block="latest",
+                argument_filters={"to": owner},
+            )
         pool_address = (
             self.registry.get("contracts", {}).get("LendingPool", {}).get("address")
         )
         seen: set[int] = set()
         owned: list[dict[str, Any]] = []
-        for log in logs:
-            args = log.get("args", {})
-            raw_token_id = args.get("tokenId")
-            if raw_token_id is None:
-                continue
-            token_id = int(raw_token_id)
+
+        def _append_if_owned(token_id: int) -> bool:
             if token_id in seen:
-                continue
+                return False
             seen.add(token_id)
             try:
                 current_owner = self.get_collateral_nft_owner(token_id)
             except Exception:
-                continue
+                return False
             if current_owner.lower() != owner.lower():
-                continue
+                return True
             valuation = self.get_collateral_nft_valuation(token_id)
             is_approved = False
             if pool_address:
@@ -562,6 +886,30 @@ class Web3Service:
                     "token_uri": token_uri,
                 }
             )
+            return True
+
+        for log in logs:
+            args = log.get("args", {})
+            raw_token_id = args.get("tokenId")
+            if raw_token_id is None:
+                continue
+            _append_if_owned(int(raw_token_id))
+
+        # Fallback for EIP-4444 pruned RPCs where historical Transfer logs were dropped:
+        # CollateralNFT mints sequential IDs starting at 1, so eth_call ownerOf() recovers them.
+        if not getattr(self.network, "is_local", self.network.name == "local"):
+            try:
+                expected_balance = int(nft.functions.balanceOf(owner).call())
+            except Exception:
+                expected_balance = 0
+            if expected_balance > len(owned):
+                misses = 0
+                token_id = 1
+                while len(owned) < expected_balance and misses < 5 and token_id <= 256:
+                    exists = _append_if_owned(token_id)
+                    misses = 0 if exists else misses + 1
+                    token_id += 1
+
         owned.sort(key=lambda item: int(item["token_id"]))
         return owned
 

@@ -241,3 +241,16 @@ test("validator never passes an injected nonce or arbitrary transaction fields t
   const result=validatePrepared(raw,registry,"local",account.address,deposit,0);
   assert.equal(result.tx.nonce,undefined);assert.equal(result.tx.private_key,undefined);
 });
+test("prepare sends configurable eth_usd_price for USD gas conversion and rejects invalid price",async()=>{
+  const h=harness();await h.ready();
+  assert.equal(h.client.getSnapshot().ethUsdPrice,"2500");
+  await h.client.prepare(deposit);
+  const firstPrepare=h.calls.find(c=>c.path==="/api/transactions/prepare")!;
+  assert.equal(firstPrepare.body.eth_usd_price,"2500");
+  h.client.setEthUsdPrice("3200.5");
+  await h.client.prepare(deposit);
+  const secondPrepare=h.calls.filter(c=>c.path==="/api/transactions/prepare").at(-1)!;
+  assert.equal(secondPrepare.body.eth_usd_price,"3200.5");
+  assert.throws(()=>h.client.setEthUsdPrice("-100"));
+  assert.throws(()=>h.client.setEthUsdPrice("abc"));
+});

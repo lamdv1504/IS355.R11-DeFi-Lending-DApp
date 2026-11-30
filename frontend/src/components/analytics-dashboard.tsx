@@ -7,6 +7,7 @@ import { ArrowUpRight, RefreshCw, ShieldCheck, X } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AppShell } from "@/components/app-shell";
 import { HubConnectionPanel } from "@/components/hub-connection";
+import { DemoToolbar } from "@/components/live-common";
 import { auditEntries, errorMessage, fetchRateAnalytics, fetchWalletSnapshot, listDocuments, ratesChartData, retrieveDocument, walletChartData, type AuditEntry, type DocumentMetadata, type HubConnection } from "@/lib/ipfs-hub";
 import { BORROW_STORAGE_KEY, BORROW_WALLETS, borrowCheckpoint, collateralValue, createBorrowDemo, restoreBorrowDemo, type BorrowActor } from "@/lib/borrowing-demo";
 import { amountLabel } from "@/lib/wad";
@@ -154,6 +155,7 @@ function AnalyticsDashboardContent() {
           <p className="hub-note">{loadedWallet && <>Ví: <code>{loadedWallet}</code>{walletBlock !== null ? ` (block #${walletBlock})` : ""}. </>}Nợ gốc và lãi vay là nghĩa vụ phải trả, không cộng vào tổng tài sản. NFT thế chấp hiển thị theo định giá MyUSDT, không phải số lượng NFT.</p>
         </section>
       </div>
+      {connection.mode === "api" && <DemoToolbar />}
       <section className="panel analytics-method" aria-labelledby="method-title"><h2 id="method-title">APR, APY và nguồn dữ liệu</h2><p className="hub-note">APR dùng tính lãi đơn theo giây trên hợp đồng. APY trong nhật ký là mức quy đổi ghép lãi hằng ngày để tham khảo. Biểu đồ dùng số thực để vẽ; số dư gốc vẫn lưu và hiển thị từ WAD nguyên.</p></section>
       <footer className="app-footer"><span>IS355 · Phân tích DeFi Lending</span><Link className="text-button" href="/borrow/" prefetch={false}>Mở Borrowing Console<ArrowUpRight size={17} /></Link></footer>
     </main>
