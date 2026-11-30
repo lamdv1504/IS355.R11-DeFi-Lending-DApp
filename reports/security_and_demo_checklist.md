@@ -89,6 +89,7 @@ Tất cả tình huống lỗi đều được kiểm chứng qua luồng thật
 2. **Xác minh sống trên mạng Ethereum Sepolia (`Chain ID = 11155111`, block `12235520`):**
    - Tất cả **`7/7` hợp đồng** trong [`deployments/sepolia.json`](../deployments/sepolia.json) (`MyUSDT`, `CollateralNFT`, `CollateralReceiptNFT`, `DebtToken`, `LendingPositionNFT`, `LendingPool`, `PriceOracle`) đều có bytecode sống on-chain qua RPC công khai.
    - Tất cả **`4/4` smoke-test receipts** (`depositLender`, `depositCollateral`, `borrow`, `repay`) đều xác nhận `status = 1` trên RPC (`https://1rpc.io`) và có ảnh Etherscan trong [`reports/Quan/screenshots/`](Quan/screenshots/).
+   - **Xác minh công khai mã nguồn Solidity trên Sepolia (`7/7` hợp đồng):** Toàn bộ `7/7` hợp đồng đã được xác minh mã nguồn công khai sống trên **Sourcify API v2 (`7/7`)** và **Blockscout Sepolia (`7/7`, đồng bộ Sourcify + xem mã nguồn & Read/Write Contract trực tiếp)** qua `npm run verify:sepolia` — lưu bằng chứng tại [`reports/Quan/sepolia_source_verification.json`](Quan/sepolia_source_verification.json) và [`deployments/sepolia.json`](../deployments/sepolia.json). Nếu bổ sung thêm `ETHERSCAN_API_KEY` vào `.env`, cùng lệnh `npm run verify:sepolia` sẽ đồng thời gắn dấu tích xanh trên `sepolia.etherscan.io`.
 
 ---
 

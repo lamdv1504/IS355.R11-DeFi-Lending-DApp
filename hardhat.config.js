@@ -85,7 +85,14 @@ module.exports = {
     currency: "USD",
   },
   etherscan: {
-    apiKey: process.env.ETHERSCAN_API_KEY || "",
+    enabled: Boolean((process.env.ETHERSCAN_API_KEY || "").trim()),
+    apiKey: (process.env.ETHERSCAN_API_KEY || "").trim(),
+  },
+  sourcify: {
+    enabled: true,
+  },
+  blockscout: {
+    enabled: true,
   },
   paths: {
     sources: "./contracts",

@@ -1,0 +1,204 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "verifiedAtUtc": "2026-11-30T04:41:12.357Z",
+  "compiler": {
+    "version": "0.8.24",
+    "optimizerEnabled": true,
+    "optimizerRuns": 200,
+    "evmVersion": "paris"
+  },
+  "summary": {
+    "sourcify": {
+      "verified": 7,
+      "skipped": 0,
+      "failed": 0,
+      "total": 7
+    },
+    "blockscout": {
+      "verified": 7,
+      "skipped": 0,
+      "failed": 0,
+      "total": 7
+    },
+    "etherscan": {
+      "verified": 0,
+      "skipped": 7,
+      "failed": 0,
+      "total": 7
+    }
+  },
+  "contracts": {
+    "MyUSDT": {
+      "address": "0xAaB07940F52BB7C105D17681f896E648b8A39881",
+      "contract": "contracts/tokens/MyUSDT.sol:MyUSDT",
+      "constructorArgs": [],
+      "providers": {
+        "sourcify": {
+          "status": "ALREADY_VERIFIED",
+          "match": "exact_match",
+          "url": "https://sourcify.dev/#/lookup/0xAaB07940F52BB7C105D17681f896E648b8A39881",
+          "repoUrl": "https://repo.sourcify.dev/11155111/0xAaB07940F52BB7C105D17681f896E648b8A39881"
+        },
+        "blockscout": {
+          "status": "VERIFIED",
+          "verifiedVia": "blockscout",
+          "url": "https://eth-sepolia.blockscout.com/address/0xAaB07940F52BB7C105D17681f896E648b8A39881?tab=contract"
+        },
+        "etherscan": {
+          "status": "SKIPPED_MISSING_API_KEY",
+          "url": "https://sepolia.etherscan.io/address/0xAaB07940F52BB7C105D17681f896E648b8A39881#code",
+          "note": "Set ETHERSCAN_API_KEY in .env (free key at https://etherscan.io/myapikey) and re-run `npm run verify:sepolia`."
+        }
+      }
+    },
+    "CollateralNFT": {
+      "address": "0x19D6c92fd592f5B077189D4300a8737532506500",
+      "contract": "contracts/tokens/CollateralNFT.sol:CollateralNFT",
+      "constructorArgs": [],
+      "providers": {
+        "sourcify": {
+          "status": "ALREADY_VERIFIED",
+          "match": "match",
+          "url": "https://sourcify.dev/#/lookup/0x19D6c92fd592f5B077189D4300a8737532506500",
+          "repoUrl": "https://repo.sourcify.dev/11155111/0x19D6c92fd592f5B077189D4300a8737532506500"
+        },
+        "blockscout": {
+          "status": "VERIFIED",
+          "verifiedVia": "blockscout",
+          "url": "https://eth-sepolia.blockscout.com/address/0x19D6c92fd592f5B077189D4300a8737532506500?tab=contract"
+        },
+        "etherscan": {
+          "status": "SKIPPED_MISSING_API_KEY",
+          "url": "https://sepolia.etherscan.io/address/0x19D6c92fd592f5B077189D4300a8737532506500#code",
+          "note": "Set ETHERSCAN_API_KEY in .env (free key at https://etherscan.io/myapikey) and re-run `npm run verify:sepolia`."
+        }
+      }
+    },
+    "CollateralReceiptNFT": {
+      "address": "0x37daF2FA967b3A72024Ad7ED0BBCe889ab63f858",
+      "contract": "contracts/tokens/CollateralReceiptNFT.sol:CollateralReceiptNFT",
+      "constructorArgs": [],
+      "providers": {
+        "sourcify": {
+          "status": "ALREADY_VERIFIED",
+          "match": "match",
+          "url": "https://sourcify.dev/#/lookup/0x37daF2FA967b3A72024Ad7ED0BBCe889ab63f858",
+          "repoUrl": "https://repo.sourcify.dev/11155111/0x37daF2FA967b3A72024Ad7ED0BBCe889ab63f858"
+        },
+        "blockscout": {
+          "status": "VERIFIED",
+          "verifiedVia": "blockscout",
+          "url": "https://eth-sepolia.blockscout.com/address/0x37daF2FA967b3A72024Ad7ED0BBCe889ab63f858?tab=contract"
+        },
+        "etherscan": {
+          "status": "SKIPPED_MISSING_API_KEY",
+          "url": "https://sepolia.etherscan.io/address/0x37daF2FA967b3A72024Ad7ED0BBCe889ab63f858#code",
+          "note": "Set ETHERSCAN_API_KEY in .env (free key at https://etherscan.io/myapikey) and re-run `npm run verify:sepolia`."
+        }
+      }
+    },
+    "DebtToken": {
+      "address": "0x5893DE5fe88057dBdE28672C9d85Dcf2FdAaBc92",
+      "contract": "contracts/tokens/DebtToken.sol:DebtToken",
+      "constructorArgs": [],
+      "providers": {
+        "sourcify": {
+          "status": "ALREADY_VERIFIED",
+          "match": "match",
+          "url": "https://sourcify.dev/#/lookup/0x5893DE5fe88057dBdE28672C9d85Dcf2FdAaBc92",
+          "repoUrl": "https://repo.sourcify.dev/11155111/0x5893DE5fe88057dBdE28672C9d85Dcf2FdAaBc92"
+        },
+        "blockscout": {
+          "status": "VERIFIED",
+          "verifiedVia": "blockscout",
+          "url": "https://eth-sepolia.blockscout.com/address/0x5893DE5fe88057dBdE28672C9d85Dcf2FdAaBc92?tab=contract"
+        },
+        "etherscan": {
+          "status": "SKIPPED_MISSING_API_KEY",
+          "url": "https://sepolia.etherscan.io/address/0x5893DE5fe88057dBdE28672C9d85Dcf2FdAaBc92#code",
+          "note": "Set ETHERSCAN_API_KEY in .env (free key at https://etherscan.io/myapikey) and re-run `npm run verify:sepolia`."
+        }
+      }
+    },
+    "LendingPositionNFT": {
+      "address": "0x288bD02c150b2eEC0FCB82331791AB2dcC37C79F",
+      "contract": "contracts/tokens/LendingPositionNFT.sol:LendingPositionNFT",
+      "constructorArgs": [],
+      "providers": {
+        "sourcify": {
+          "status": "ALREADY_VERIFIED",
+          "match": "match",
+          "url": "https://sourcify.dev/#/lookup/0x288bD02c150b2eEC0FCB82331791AB2dcC37C79F",
+          "repoUrl": "https://repo.sourcify.dev/11155111/0x288bD02c150b2eEC0FCB82331791AB2dcC37C79F"
+        },
+        "blockscout": {
+          "status": "VERIFIED",
+          "verifiedVia": "blockscout",
+          "url": "https://eth-sepolia.blockscout.com/address/0x288bD02c150b2eEC0FCB82331791AB2dcC37C79F?tab=contract"
+        },
+        "etherscan": {
+          "status": "SKIPPED_MISSING_API_KEY",
+          "url": "https://sepolia.etherscan.io/address/0x288bD02c150b2eEC0FCB82331791AB2dcC37C79F#code",
+          "note": "Set ETHERSCAN_API_KEY in .env (free key at https://etherscan.io/myapikey) and re-run `npm run verify:sepolia`."
+        }
+      }
+    },
+    "LendingPool": {
+      "address": "0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+      "contract": "contracts/LendingPool.sol:LendingPool",
+      "constructorArgs": [
+        "0xAaB07940F52BB7C105D17681f896E648b8A39881",
+        "0xAaB07940F52BB7C105D17681f896E648b8A39881",
+        "0x19D6c92fd592f5B077189D4300a8737532506500",
+        "0x37daF2FA967b3A72024Ad7ED0BBCe889ab63f858",
+        "0x5893DE5fe88057dBdE28672C9d85Dcf2FdAaBc92",
+        "0x288bD02c150b2eEC0FCB82331791AB2dcC37C79F",
+        "0x0000000000000000000000000000000000000000"
+      ],
+      "providers": {
+        "sourcify": {
+          "status": "ALREADY_VERIFIED",
+          "match": "match",
+          "url": "https://sourcify.dev/#/lookup/0x2BC016744561Dca45a1398dF4309572ccB66a0c1",
+          "repoUrl": "https://repo.sourcify.dev/11155111/0x2BC016744561Dca45a1398dF4309572ccB66a0c1"
+        },
+        "blockscout": {
+          "status": "VERIFIED",
+          "verifiedVia": "blockscout",
+          "url": "https://eth-sepolia.blockscout.com/address/0x2BC016744561Dca45a1398dF4309572ccB66a0c1?tab=contract"
+        },
+        "etherscan": {
+          "status": "SKIPPED_MISSING_API_KEY",
+          "url": "https://sepolia.etherscan.io/address/0x2BC016744561Dca45a1398dF4309572ccB66a0c1#code",
+          "note": "Set ETHERSCAN_API_KEY in .env (free key at https://etherscan.io/myapikey) and re-run `npm run verify:sepolia`."
+        }
+      }
+    },
+    "PriceOracle": {
+      "address": "0x85cdeb0BA90C69006D61f13F131BC03f16Da484a",
+      "contract": "contracts/PriceOracle.sol:PriceOracle",
+      "constructorArgs": [
+        "0x19D6c92fd592f5B077189D4300a8737532506500"
+      ],
+      "providers": {
+        "sourcify": {
+          "status": "ALREADY_VERIFIED",
+          "match": "match",
+          "url": "https://sourcify.dev/#/lookup/0x85cdeb0BA90C69006D61f13F131BC03f16Da484a",
+          "repoUrl": "https://repo.sourcify.dev/11155111/0x85cdeb0BA90C69006D61f13F131BC03f16Da484a"
+        },
+        "blockscout": {
+          "status": "VERIFIED",
+          "verifiedVia": "blockscout",
+          "url": "https://eth-sepolia.blockscout.com/address/0x85cdeb0BA90C69006D61f13F131BC03f16Da484a?tab=contract"
+        },
+        "etherscan": {
+          "status": "SKIPPED_MISSING_API_KEY",
+          "url": "https://sepolia.etherscan.io/address/0x85cdeb0BA90C69006D61f13F131BC03f16Da484a#code",
+          "note": "Set ETHERSCAN_API_KEY in .env (free key at https://etherscan.io/myapikey) and re-run `npm run verify:sepolia`."
+        }
+      }
+    }
+  }
+}

@@ -148,3 +148,9 @@ Giữ thay đổi có sẵn về font/design/layout của người dùng. Không
 | 48 | screen-height | 1440,390 | section.panel.borrowing-scenarios section.panel.borrowing-scenarios "KỊCH BẢN THỬ NGHIỆMQuan sát rủi " | 171px, 0.19 screens; a section is exactly one or two (--h) | make the section exactly one or two screens (--h: 1 or 2) |
 | 49 | hero-fold | 1440,390 | section.page-heading section.page-heading "BORROWING CONSOLEVay thế chấp My" | starts at y 120, not under the nav | the hero fills the first screen alone, its button inside it |
 | 50 | hero-fold | 1440,390 | section.kpi-grid section.kpi-grid "Giá trị thế chấp1.000MyUSDT · th" | shows on the first screen from y 468 | the hero fills the first screen alone, its button inside it |
+
+## Cập nhật đối chiếu sau tích hợp (`L05` / `L06`)
+
+> **Lưu ý lịch sử:** Các mục `GATE: OPEN` của *taste-skill* ở trên thuộc quy tắc landing page tiếp thị (không áp dụng cho Borrowing Console nghiệp vụ 2 cột).
+>
+> Trong lượt đo trực tiếp trên Chrome `158.0` kèm Backend `:8000` + Hardhat `:8545` ([`l06_frontend_perf_followup.json`](l06_frontend_perf_followup.json)), tuyến `/borrow/` đạt: **`JS parsed = 654.9 KiB` (`< 900 KiB`)**, **`broken_requests = 0`**, **`console_errors = 0`**, **`CLS = 0.0000`**, **`FCP = 112 ms`** và **`0` tràn ngang** ở `1440×900` và `390×844`, cùng **`17/17` giao dịch E2E Live** thành công ở [`l06_e2e_and_rubric_validation.md`](l06_e2e_and_rubric_validation.md).

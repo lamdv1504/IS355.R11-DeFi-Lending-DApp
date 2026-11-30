@@ -132,3 +132,9 @@ Bảng dưới lấy nguyên dữ liệu gate vòng 3; không đánh dấu miễ
 ## Copy-lint WARN
 
 `copy-em-dash`: 7 em dashes in the built HTML (budget 2). Kept because these are loading-state dashes for unavailable values before client hydration, not rhetorical punctuation or fake metrics. No copy-lint FAIL.
+
+## Cập nhật đối chiếu sau tích hợp (`L05` / `L06`)
+
+> **Lưu ý lịch sử:** Các dòng kiểm tra *taste-skill* bên trên được giữ nguyên trạng thái lịch sử (`GATE: OPEN`, áp dụng luật trang landing page như `hero-screen 100svh`, `one-section per screen`, không dùng sidebar — không áp dụng cho dashboard thao tác DeFi).
+>
+> Sau khi tách tải động Recharts ở `L05` và chạy đo trực tiếp trên trình duyệt Chrome `158.0` kèm Backend FastAPI `:8000` + Hardhat `:8545` sống ([`l06_frontend_perf_followup.json`](l06_frontend_perf_followup.json)), tuyến `/` đạt: **`JS parsed = 639.7 KiB` (`< 900 KiB`)**, **`broken_requests = 0`**, **`console_errors = 0`**, **`CLS = 0.0004` (`0.0000` mobile)**, **`FCP = 96 ms`** và **`0` lỗi tràn ngang** ở cả `1440×900` và `390×844`.
