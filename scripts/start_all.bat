@@ -4,6 +4,14 @@ set "ROOT=%~dp0.."
 for %%I in ("%ROOT%") do set "ROOT=%%~fI"
 set "PYTHON_EXE=python"
 if exist "%ROOT%\.venv\Scripts\python.exe" set "PYTHON_EXE=%ROOT%\.venv\Scripts\python.exe"
+
+echo [Q06] Checking local .env auth/AES/role configuration...
+"%PYTHON_EXE%" "%ROOT%\scripts\ensure_local_env.py"
+if errorlevel 1 (
+    echo [Q06] ERROR: Failed to bootstrap local .env configuration.
+    exit /b 1
+)
+
 if not defined IPFS_LOCAL_API_URL set "IPFS_LOCAL_API_URL=http://127.0.0.1:5001"
 if "%IPFS_LOCAL_API_URL:~-1%"=="/" set "IPFS_LOCAL_API_URL=%IPFS_LOCAL_API_URL:~0,-1%"
 set "IPFS_READY="
