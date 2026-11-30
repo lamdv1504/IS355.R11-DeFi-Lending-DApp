@@ -14,6 +14,9 @@ else
   PYTHON_EXE="python"
 fi
 
+echo "[Q06] Checking local .env auth/AES/role configuration..."
+"$PYTHON_EXE" "$ROOT/scripts/ensure_local_env.py"
+
 RPC_URL="http://127.0.0.1:8545"
 IPFS_API_URL="${IPFS_LOCAL_API_URL:-http://127.0.0.1:5001}"
 IPFS_PID=""

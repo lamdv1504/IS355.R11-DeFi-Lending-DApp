@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { Interface, Wallet, getBytes, toUtf8String } from "ethers";
 import { WalletClient, walletError, type Eip1193Provider } from "../src/lib/wallet-client.ts";
+import { HubError } from "../src/lib/ipfs-hub.ts";
 import { validatePrepared, type DeploymentRegistry, type Operation } from "../src/lib/wallet-transactions.ts";
 import { walletRegistry } from "../src/lib/wallet-registry.ts";
 
@@ -253,4 +254,11 @@ test("prepare sends configurable eth_usd_price for USD gas conversion and reject
   assert.equal(secondPrepare.body.eth_usd_price,"3200.5");
   assert.throws(()=>h.client.setEthUsdPrice("-100"));
   assert.throws(()=>h.client.setEthUsdPrice("abc"));
+});
+test("walletError surfaces .env hint for auth/AES 503 while preserving generic 503",()=>{
+  const cfgErr=new HubError(503,"AUTH_TOKEN_SECRET must contain at least 32 bytes.");
+  assert.match(walletError(cfgErr),/ensure_local_env\.py/);
+  assert.match(walletError(cfgErr),/AUTH_TOKEN_SECRET/);
+  const genericErr=new HubError(503,"RPC down");
+  assert.equal(walletError(genericErr),"Backend, contract hoặc RPC chưa sẵn sàng.");
 });

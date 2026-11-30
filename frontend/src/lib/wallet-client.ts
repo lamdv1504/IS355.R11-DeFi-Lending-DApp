@@ -33,7 +33,12 @@ export function walletError(error: unknown): string {
   if (error instanceof HubError) {
     if (error.status === 401) return "Phiên ví chưa hợp lệ hoặc đã hết hạn. Ký xác thực lại.";
     if (error.status === 403) return "Không có quyền thực hiện thao tác với ví hoặc mạng này.";
-    if (error.status === 503) return "Backend, contract hoặc RPC chưa sẵn sàng.";
+    if (error.status === 503) {
+      if (/AUTH_TOKEN_SECRET|DOCUMENT_AES_KEY_HEX|AUTH_DOMAIN/i.test(error.message)) {
+        return `Thiếu cấu hình bảo mật trong .env (${error.message}). Chạy python scripts/ensure_local_env.py rồi khởi động lại FastAPI.`;
+      }
+      return "Backend, contract hoặc RPC chưa sẵn sàng.";
+    }
   }
   return error instanceof Error ? error.message : "Không thực hiện được yêu cầu.";
 }

@@ -11,7 +11,7 @@
 ## 1. Checklist Chuẩn bị Trước Giờ Bảo vệ (10 phút trước lượt trình bày)
 
 ### 1.1. Khởi chạy & kiểm tra 4 dịch vụ nền
-1. Mở terminal tại thư mục gốc repository và chạy 1 lệnh khởi động toàn hệ thống:
+1. Mở terminal tại thư mục gốc repository và chạy 1 lệnh khởi động toàn hệ thống (tự động kiểm tra/sinh `AUTH_TOKEN_SECRET`, `DOCUMENT_AES_KEY_HEX` và gán `ADMIN_WALLETS`/`LENDER_WALLETS` local qua `scripts/ensure_local_env.py` nếu `.env` còn thiếu):
    - Windows: `.\scripts\start_all.bat`
    - Linux / macOS: `./scripts/start_all.sh`
 2. Xác nhận 4 dịch vụ hoạt động bình thường:

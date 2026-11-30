@@ -148,9 +148,9 @@ npm --prefix frontend ci
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-# 3. Tạo file .env từ mẫu và sinh khóa ngẫu nhiên (KHÔNG commit .env)
-Copy-Item .env.example .env
-.\.venv\Scripts\python.exe -c "import secrets; print('AUTH_TOKEN_SECRET=' + secrets.token_urlsafe(48)); print('DOCUMENT_AES_KEY_HEX=' + secrets.token_hex(32))"
+# 3. Tạo file .env từ mẫu và tự sinh khóa ngẫu nhiên + role ví demo local (KHÔNG commit .env)
+#    (scripts/start_all.bat và scripts/start_all.sh cũng tự chạy bước này trước khi bật FastAPI)
+.\.venv\Scripts\python.exe scripts/ensure_local_env.py
 ```
 
 ### 7.2. Khởi chạy 1 lệnh toàn hệ thống (Local Hardhat + IPFS + FastAPI + Next.js)
