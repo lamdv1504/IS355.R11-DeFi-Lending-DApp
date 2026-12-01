@@ -25,8 +25,38 @@ interface Options {
   pause?: (ms: number) => Promise<void>; receiptAttempts?: number;
 }
 class ChangedContext extends Error { constructor() { super("Ví, mạng hoặc phiên đã thay đổi. Hãy chuẩn bị lại thao tác."); } }
+function extractRpcCode(error: unknown, depth = 0): unknown {
+  if (!error || typeof error !== "object" || depth > 4) return undefined;
+  const rec = error as Record<string, unknown>;
+  if (rec.code !== undefined && rec.code !== null) return rec.code;
+  for (const key of ["error", "info", "cause", "data"] as const) {
+    const nested = extractRpcCode(rec[key], depth + 1);
+    if (nested !== undefined) return nested;
+  }
+  return undefined;
+}
+function extractRpcMessages(error: unknown, depth = 0, out: string[] = []): string[] {
+  if (!error || depth > 4) return out;
+  if (typeof error === "string") {
+    const trimmed = error.trim();
+    if (trimmed && !out.includes(trimmed)) out.push(trimmed);
+    return out;
+  }
+  if (typeof error !== "object") return out;
+  const rec = error as Record<string, unknown>;
+  for (const key of ["data", "originalError", "error", "info", "cause"] as const) {
+    if (rec[key] !== undefined) extractRpcMessages(rec[key], depth + 1, out);
+  }
+  for (const key of ["shortMessage", "message", "reason"] as const) {
+    if (typeof rec[key] === "string") {
+      const trimmed = rec[key].trim();
+      if (trimmed && !out.includes(trimmed)) out.push(trimmed);
+    }
+  }
+  return out;
+}
 export function walletError(error: unknown): string {
-  const code = error && typeof error === "object" ? (error as { code?: unknown }).code : undefined;
+  const code = extractRpcCode(error);
   if (code === 4001 || code === "ACTION_REJECTED") return "Bạn đã từ chối yêu cầu trong MetaMask.";
   if (code === -32002) return "MetaMask đang chờ một yêu cầu khác. Mở tiện ích để xử lý trước.";
   if (code === 4902) return "MetaMask chưa có mạng này. Thêm mạng phù hợp rồi thử lại.";
@@ -40,7 +70,19 @@ export function walletError(error: unknown): string {
       return "Backend, contract hoặc RPC chưa sẵn sàng.";
     }
   }
-  return error instanceof Error ? error.message : "Không thực hiện được yêu cầu.";
+  const messages = extractRpcMessages(error);
+  const combined = messages.join(" | ");
+  if (/nonce too high|expected nonce to be|nonce too low|nonce has already been used|invalid nonce/i.test(combined)) {
+    const detailMatch = combined.match(/Expected nonce to be \d+ but got \d+/i);
+    const detail = detailMatch ? ` (${detailMatch[0]})` : "";
+    return `MetaMask đang giữ nonce cũ sau khi reset Hardhat Local${detail}. Mở MetaMask → chọn đúng ví hiện tại trên mạng Hardhat Local → ⋮ → Cài đặt (Settings) → Nâng cao (Advanced) → Xóa dữ liệu tab hoạt động (Clear activity tab data), rồi thử lại.`;
+  }
+  if (/insufficient funds/i.test(combined)) {
+    return "Ví không đủ ETH để trả phí Gas trên mạng đang chọn.";
+  }
+  if (error instanceof Error && error.message.trim()) return error.message;
+  const meaningful = messages.find((m) => !/^internal json-rpc error\.?$/i.test(m)) || messages[0];
+  return meaningful ? meaningful.slice(0, 260) : "Không thực hiện được yêu cầu.";
 }
 export class WalletClient {
   private state: WalletState;
