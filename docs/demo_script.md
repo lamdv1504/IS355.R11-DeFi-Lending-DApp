@@ -21,6 +21,7 @@
    - **Next.js Frontend DApp:** `http://127.0.0.1:3000`
 3. **Phương án Reset sạch trong `< 30 giây` (nếu cần làm lại từ đầu trước mặt giảng viên):**
    - Khởi động lại Hardhat node và chạy `.\.venv\Scripts\python.exe scripts\deploy_and_seed.py` (đã kiểm chứng tổng thời gian reset + deploy 7 hợp đồng + seed + Live Pin Audit Logs = **`4.54 giây <= 30 giây`**).
+   - **Bắt buộc trên MetaMask sau khi reset Hardhat Local:** Chọn mạng `Hardhat Local` → mở **Cài đặt (`Settings`) → Nâng cao (`Advanced`) → Xóa dữ liệu tab hoạt động (`Clear activity tab data`)** cho từng ví đã từng gửi giao dịch ở phiên trước (`Lender A`, `Borrower A`, `Admin`, `Liquidator`) để tránh lỗi `Nonce too high`. *(Mẹo nhanh: có thể bật sẵn tùy chọn `Customize transaction nonce` trong Advanced để chỉnh nhanh nonce nếu cần.)*
 
 ### 1.2. Danh sách 5 ví Hardhat Local (`Chain ID = 31337`) đã import sẵn vào MetaMask
 > **Cảnh báo bảo mật:** Các tài khoản dưới đây là tài khoản thử nghiệm công khai của Hardhat **chỉ dùng trên mạng Local `31337`**, tuyệt đối không nạp tài sản thật hoặc dùng trên Sepolia/Mainnet.

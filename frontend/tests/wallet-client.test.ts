@@ -262,3 +262,15 @@ test("walletError surfaces .env hint for auth/AES 503 while preserving generic 5
   const genericErr=new HubError(503,"RPC down");
   assert.equal(walletError(genericErr),"Backend, contract hoặc RPC chưa sẵn sàng.");
 });
+test("walletError unwraps MetaMask plain JSON-RPC errors including Hardhat Nonce too high",()=>{
+  const nonceRpcErr={code:-32603,message:"Internal JSON-RPC error.",data:{code:-32000,message:"Nonce too high. Expected nonce to be 0 but got 8. Note that transactions can't be queued when auto mining."}};
+  const nonceMsg=walletError(nonceRpcErr);
+  assert.match(nonceMsg,/Expected nonce to be 0 but got 8/);
+  assert.match(nonceMsg,/Clear activity tab data/);
+  const fundsErr={code:-32603,message:"Internal JSON-RPC error.",data:{message:"insufficient funds for gas * price + value"}};
+  assert.match(walletError(fundsErr),/không đủ ETH/);
+  const revertErr={code:-32603,message:"Internal JSON-RPC error.",data:{message:"execution reverted: ExceedsMaxLTV"}};
+  assert.equal(walletError(revertErr),"execution reverted: ExceedsMaxLTV");
+  const nestedReject={error:{code:4001,message:"User rejected the request."}};
+  assert.equal(walletError(nestedReject),"Bạn đã từ chối yêu cầu trong MetaMask.");
+});
